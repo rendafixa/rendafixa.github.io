@@ -20,12 +20,6 @@ jobs:
     env:
       FORCE_COLOR: 3
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          fetch-depth: 1
-          show-progress: 'false'
-          fetch-tags: 'false'
       - name: Conventional Commit Validation
         uses: dev-build-deploy/commit-me@v2
         with:
