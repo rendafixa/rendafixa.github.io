@@ -1,9 +1,3 @@
-onlyBuiltDependencies:
-  - '@parcel/watcher'
-  - '@tailwindcss/oxide'
-  - esbuild
-  - unrs-resolver
-
 allowBuilds:
   '@parcel/watcher': true
   esbuild: true
@@ -15,3 +9,11 @@ overrides:
 
 minimumReleaseAgeExclude:
   - vue-chartjs@5.3.7
+
+permissions:
+  '@nuxtjs/seo':
+    skills: true
+
+skills:
+  dirs:
+    - .agents/skills
