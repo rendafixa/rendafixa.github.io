@@ -185,6 +185,27 @@ describe('Calculator Page — Smoke Tests', () => {
       expect(getTotalAmount(getResultCard(wrapper, 'CDB / RDB'))).toBe(cdbBefore)
       expect(getTotalAmount(getResultCard(wrapper, 'Poupança'))).toBe(poupancaBefore)
     })
+
+    it('removes IOF from LCI/LCA when the title is an LCA', async () => {
+      await wrapper.find('#period-input').setValue(15)
+      await waitForReactivity(wrapper)
+      const lciCard = getResultCard(wrapper, 'LCI / LCA')
+      const lciAmount = getLiquidAmount(lciCard)
+      const checkbox = wrapper.find('#lcx-is-lca')
+
+      expect(checkbox.exists()).toBe(true)
+      expect(checkbox.attributes('type')).toBe('checkbox')
+      expect((checkbox.element as HTMLInputElement).checked).toBe(false)
+      expect(lciCard.text()).toContain('IOF')
+
+      await checkbox.setValue(true)
+      await waitForReactivity(wrapper)
+
+      expect(store.lcxIsLca).toBe(true)
+      const lcaCard = getResultCard(wrapper, 'LCI / LCA')
+      expect(getLiquidAmount(lcaCard)).toBeGreaterThan(lciAmount)
+      expect(lcaCard.text()).not.toContain('IOF')
+    })
   })
 
   describe('Prefixado Rate Change', () => {

@@ -28,9 +28,9 @@
 
     <h3>IR sobre LCI e LCA a partir de 2027</h3>
     <p>
-      A partir de 1º/01/2027, os rendimentos de LCI, LCA, CRI, CRA e LIG emitidos e integralizados a partir dessa data ficam sujeitos ao
-      Imposto de Renda Retido na Fonte (IRRF) à alíquota de <strong>5%</strong>. Os títulos emitidos e integralizados até 31/12/2026 continuam
-      isentos até o vencimento, inclusive se forem vendidos depois no mercado secundário (Lei nº 15.588/2026, arts. 36, 38 e 40, IV).
+      A partir de 1º/01/2027, os rendimentos de LCI, LCA, CRI, CRA e LIG ficam sujeitos ao Imposto de Renda Retido na Fonte (IRRF) à alíquota de
+      <strong>5%</strong>. A exceção são os títulos emitidos e integralizados até 31/12/2026, que continuam isentos até o vencimento, inclusive se
+      forem vendidos depois no mercado secundário (Lei nº 15.588/2026, arts. 36, 38 e 40, IV).
     </p>
 
     <h3>IOF (resgates em menos de 30 dias)</h3>
@@ -47,7 +47,7 @@
     <ul>
       <li>
         <strong>LCI / LCA / CRI / CRA / LIG (títulos até 2026):</strong> títulos emitidos e integralizados até 31/12/2026 são isentos de IR para
-        pessoa física até o vencimento. Para títulos emitidos e integralizados a partir de 2027, veja a seção acima.
+        pessoa física até o vencimento. Para os demais títulos, veja a seção acima.
       </li>
       <li>
         <strong>Poupança:</strong> Rendimentos de cadernetas de poupança são isentos de IR para pessoa física conforme legislação vigente.
@@ -58,7 +58,7 @@
     <ol>
       <li>Calcule o rendimento bruto (juros) do investimento no período.</li>
       <li>Se houver resgate antes de 30 dias, aplique a taxa de IOF sobre o rendimento bruto e subtraia o IOF do rendimento.</li>
-      <li>Determine a alíquota de IR conforme o regime do título: tabela regressiva para CDB/RDB ou 5% para LCI/LCA/CRI/CRA/LIG emitidos e integralizados a partir de 2027.</li>
+      <li>Determine a alíquota de IR conforme o regime do título: tabela regressiva para CDB/RDB ou 5% para LCI/LCA/CRI/CRA/LIG emitidos ou integralizados a partir de 2027.</li>
       <li>Calcule o IR sobre o rendimento líquido após IOF (quando aplicável) e subtraia do rendimento líquido para obter o rendimento final.</li>
     </ol>
 
@@ -103,7 +103,7 @@
     </p>
     <ol>
       <li><strong>Rendimento bruto:</strong> R$ 600.</li>
-      <li><strong>IR:</strong> 5% × R$ 600 = <strong>R$ 30,00</strong> (IRRF para títulos emitidos e integralizados a partir de 2027).</li>
+      <li><strong>IR:</strong> 5% × R$ 600 = <strong>R$ 30,00</strong> (IRRF para títulos emitidos ou integralizados a partir de 2027).</li>
       <li><strong>IOF:</strong> <strong>R$ 0,00</strong> (resgate a partir do 30º dia; a LCA tem alíquota zero e a LCI segue a tabela geral, que zera no 30º dia).</li>
       <li><strong>Rendimento líquido:</strong> R$ 600 − R$ 30 = <strong>R$ 570,00</strong>.</li>
       <li><strong>Saldo final:</strong> R$ 10.000 + R$ 570 = <strong>R$ 10.570,00</strong>.</li>
@@ -136,7 +136,7 @@
     <h4>Quais são as alíquotas do IR em aplicações de renda fixa?</h4>
     <p>
       Para CDB, RDB e demais aplicações de renda fixa em geral, o IR é cobrado de forma regressiva conforme o prazo de aplicação: 22,5% até
-      180 dias, 20% de 181 a 360 dias, 17,5% de 361 a 720 dias e 15% acima de 720 dias. Para LCI, LCA, CRI, CRA e LIG emitidos e integralizados
+      180 dias, 20% de 181 a 360 dias, 17,5% de 361 a 720 dias e 15% acima de 720 dias. Para LCI, LCA, CRI, CRA e LIG emitidos ou integralizados
       a partir de 1º/01/2027, a alíquota é de 5% retida na fonte sobre os rendimentos; títulos emitidos e integralizados até 31/12/2026 permanecem
       isentos.
     </p>
@@ -148,11 +148,11 @@
     <h4>Quais investimentos são isentos de IR para pessoa física?</h4>
     <p>
       A poupança é isenta de IR para pessoa física. LCI, LCA, CRI, CRA e LIG também ficam isentos quando emitidos e integralizados até 31/12/2026,
-      inclusive se vendidos depois no mercado secundário. Títulos emitidos e integralizados a partir de 2027 pagam 5% de IRRF.
+      inclusive se vendidos depois no mercado secundário. Títulos emitidos ou integralizados a partir de 2027 pagam 5% de IRRF.
     </p>
     <h4>LCI e LCA pagam imposto de renda em 2027?</h4>
     <p>
-      Sim, para os títulos emitidos e integralizados a partir de 1º/01/2027. Os rendimentos de LCI, LCA, CRI, CRA e LIG ficam sujeitos a IRRF de
+      Sim, para os títulos emitidos ou integralizados a partir de 1º/01/2027. Os rendimentos de LCI, LCA, CRI, CRA e LIG ficam sujeitos a IRRF de
       5% na fonte. Os títulos emitidos e integralizados até 31/12/2026 continuam isentos até o vencimento.
     </p>
 
@@ -279,7 +279,7 @@ useSchemaOrg([
         'name': 'Quais são as alíquotas do IR em aplicações de renda fixa?',
         'acceptedAnswer': {
           '@type': 'Answer',
-          'text': 'Para CDB, RDB e demais aplicações de renda fixa em geral, o IR é cobrado de forma regressiva conforme o prazo de aplicação: 22,5% até 180 dias, 20% de 181 a 360 dias, 17,5% de 361 a 720 dias e 15% acima de 720 dias. Para LCI, LCA, CRI, CRA e LIG emitidos e integralizados a partir de 1º/01/2027, a alíquota é de 5% retida na fonte sobre os rendimentos; títulos emitidos e integralizados até 31/12/2026 permanecem isentos.',
+          'text': 'Para CDB, RDB e demais aplicações de renda fixa em geral, o IR é cobrado de forma regressiva conforme o prazo de aplicação: 22,5% até 180 dias, 20% de 181 a 360 dias, 17,5% de 361 a 720 dias e 15% acima de 720 dias. Para LCI, LCA, CRI, CRA e LIG emitidos ou integralizados a partir de 1º/01/2027, a alíquota é de 5% retida na fonte sobre os rendimentos; títulos emitidos e integralizados até 31/12/2026 permanecem isentos.',
         },
       },
       {
@@ -295,7 +295,7 @@ useSchemaOrg([
         'name': 'Quais investimentos são isentos de IR para pessoa física?',
         'acceptedAnswer': {
           '@type': 'Answer',
-          'text': 'A poupança é isenta de IR para pessoa física. LCI, LCA, CRI, CRA e LIG também ficam isentos quando emitidos e integralizados até 31/12/2026, inclusive se vendidos depois no mercado secundário. Títulos emitidos e integralizados a partir de 2027 pagam 5% de IRRF.',
+          'text': 'A poupança é isenta de IR para pessoa física. LCI, LCA, CRI, CRA e LIG também ficam isentos quando emitidos e integralizados até 31/12/2026, inclusive se vendidos depois no mercado secundário. Títulos emitidos ou integralizados a partir de 2027 pagam 5% de IRRF.',
         },
       },
       {
@@ -303,7 +303,7 @@ useSchemaOrg([
         'name': 'LCI e LCA pagam imposto de renda em 2027?',
         'acceptedAnswer': {
           '@type': 'Answer',
-          'text': 'Sim, para os títulos emitidos e integralizados a partir de 1º/01/2027. Os rendimentos de LCI, LCA, CRI, CRA e LIG ficam sujeitos a IRRF de 5% na fonte. Os títulos emitidos e integralizados até 31/12/2026 continuam isentos até o vencimento.',
+          'text': 'Sim, para os títulos emitidos ou integralizados a partir de 1º/01/2027. Os rendimentos de LCI, LCA, CRI, CRA e LIG ficam sujeitos a IRRF de 5% na fonte. Os títulos emitidos e integralizados até 31/12/2026 continuam isentos até o vencimento.',
         },
       },
     ],

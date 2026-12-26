@@ -38,8 +38,8 @@ ChartJS.register(
     </h3>
     <p class="mt-1 mb-4 text-sm text-slate-600 dark:text-slate-300">
       Valor líquido se o resgate acontecesse no dia indicado. Para CDB, o IR da tabela
-      regressiva e o IOF já são descontados, por isso o início da curva fica abaixo das
-      aplicações isentas.
+      regressiva e o IOF já são descontados, por isso o início da curva fica abaixo da
+      Poupança.
     </p>
 
     <div

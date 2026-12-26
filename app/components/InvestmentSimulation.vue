@@ -8,8 +8,8 @@
       aplicação:
     </p>
     <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">
-      LCI/LCA: títulos emitidos e integralizados a partir de 2027 pagam 5% de IR na fonte; até 31/12/2026, ficam isentos.
-      A calculadora não aplica IOF sobre LCI/LCA: a LCA tem alíquota zero e a LCI segue a tabela geral para resgates em menos de 30 dias.
+      LCI/LCA: títulos emitidos ou integralizados a partir de 2027 pagam 5% de IR na fonte; os emitidos e integralizados até 31/12/2026 ficam isentos.
+      Para LCI, há IOF regressivo nos primeiros 30 dias; marque "LCA (IOF zero)" para simular uma LCA.
     </p>
     <p
       v-if="hasIncompleteInput"
@@ -105,6 +105,7 @@ const simulation = computed(() => {
     cdbPreIndex: investment.cdbPre,
     lcxPreIndex: investment.lcxPre,
     lcxTaxExempt: investment.lcxTaxExempt,
+    lcxIsLca: investment.lcxIsLca,
   })
 })
 

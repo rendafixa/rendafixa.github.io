@@ -37,19 +37,50 @@ describe('getLcxResult function', () => {
 
     expect(result).toEqual({
       interestAmount: 50,
+      iofAmount: 0,
       taxAmount: 2.5,
       taxPercentage: 5,
     })
   })
 
   it('keeps LCI/LCA titles issued and settled by 2026 exempt', () => {
-    const result = getLcxResult(1000, 100, 5, 365, true)
+    const result = getLcxResult(1000, 100, 5, 365, { taxExempt: true })
 
     expect(result).toEqual({
       interestAmount: 50,
+      iofAmount: 0,
       taxAmount: 0,
       taxPercentage: 0,
     })
+  })
+
+  it('withholds IOF before 5% IR for LCI sold before 30 days', () => {
+    const result = getLcxResult(1000, 100, 5, 15)
+
+    expect(result).toMatchObject({
+      interestAmount: 2.01,
+      iofAmount: 1.005,
+      taxPercentage: 5,
+    })
+    expect(result.taxAmount).toBeCloseTo(0.05025, 10)
+  })
+
+  it('keeps IOF at zero for LCA sold before 30 days', () => {
+    const result = getLcxResult(1000, 100, 5, 15, { iofExempt: true })
+
+    expect(result).toMatchObject({
+      interestAmount: 2.01,
+      iofAmount: 0,
+      taxPercentage: 5,
+    })
+    expect(result.taxAmount).toBeCloseTo(0.1005, 10)
+  })
+
+  it('still applies IOF to an IR-exempt LCI sold before 30 days', () => {
+    const result = getLcxResult(1000, 100, 5, 15, { taxExempt: true })
+
+    expect(result.iofAmount).toBeCloseTo(1.005, 10)
+    expect(result.taxAmount).toBe(0)
   })
 
   it('works with realistic DI index from BCB', () => {

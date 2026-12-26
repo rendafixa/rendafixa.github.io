@@ -23,6 +23,7 @@ describe('Investment Store', () => {
       cdbPre: 14,
       lcxPre: 14,
       lcxTaxExempt: false,
+      lcxIsLca: false,
       poupanca: null,
       selic: null,
       incompleteFields: [],
@@ -39,6 +40,7 @@ describe('Investment Store', () => {
     store.cdbPre = 13.25
     store.lcxPre = null
     store.lcxTaxExempt = true
+    store.lcxIsLca = true
     store.selic = 10
 
     expect(store.amount).toBe(2500)
@@ -50,6 +52,7 @@ describe('Investment Store', () => {
     expect(store.cdbPre).toBe(13.25)
     expect(store.lcxPre).toBeNull()
     expect(store.lcxTaxExempt).toBe(true)
+    expect(store.lcxIsLca).toBe(true)
     expect(store.selic).toBe(10)
   })
 
@@ -71,6 +74,7 @@ describe('Investment Store', () => {
     store.cdbPre = null
     store.lcxPre = 12
     store.lcxTaxExempt = true
+    store.lcxIsLca = true
     store.poupanca = 8
     store.selic = 10
 
@@ -86,6 +90,7 @@ describe('Investment Store', () => {
       cdbPre: 14,
       lcxPre: 14,
       lcxTaxExempt: false,
+      lcxIsLca: false,
       poupanca: null,
       selic: null,
       incompleteFields: [],

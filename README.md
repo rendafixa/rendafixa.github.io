@@ -15,7 +15,7 @@ Simule e compare CDB/RDB, LCI/LCA e Poupança com foco em impostos, IOF e índic
 
 - Simula CDB/RDB com cálculo automático de IR (Imposto de Renda) e IOF (quando aplicável), mostrando valores brutos e líquidos;
 - Simula CDB/RDB e LCI/LCA prefixados com uma taxa anual informada pelo usuário;
-- Simula LCI/LCA considerando isenção de IR — veja o benefício fiscal direto no resultado;
+- Simula LCI/LCA com IR de 5% para títulos emitidos ou integralizados a partir de 2027 e opção para simular títulos isentos até 2026;
 - Simula Poupança com as regras da caderneta atualizadas segundo a prática do mercado;
 - Converte períodos entre Dias / Meses / Anos seguindo as regras adotadas pelo Banco Central (meses = 365/12, anos = 365);
 - Mostra um detalhamento claro: montante final, juros obtidos, impostos pagos e percentuais (IR% e IOF%);
