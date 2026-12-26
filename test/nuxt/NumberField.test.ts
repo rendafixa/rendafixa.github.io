@@ -66,7 +66,7 @@ describe('NumberField — validation', () => {
 
   it('emits null and shows the error when a nullable field is cleared', async () => {
     const wrapper = await mountSuspended(NumberField, {
-      props: { ...baseProps, id: 'cdb-pre-input', modelValue: 14 },
+      props: { ...baseProps, id: 'cdb-pre-input', nullable: true, modelValue: 14 },
     })
 
     await wrapper.find('#cdb-pre-input').setValue('')
@@ -74,6 +74,30 @@ describe('NumberField — validation', () => {
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([null])
     await wrapper.setProps({ modelValue: null })
     expect(wrapper.find('#cdb-pre-error').text()).toBe('Obrigatório')
+  })
+
+  it('treats zero as non-positive for a nullable field', async () => {
+    const wrapper = await mountSuspended(NumberField, {
+      props: { ...baseProps, id: 'cdb-pre-input', nullable: true, modelValue: 0 },
+    })
+
+    expect(wrapper.find('#cdb-pre-error').text()).toBe('Deve ser um número positivo')
+  })
+
+  it('does not emit null when a required field is cleared', async () => {
+    const wrapper = await mountSuspended(NumberField, { props: baseProps })
+
+    await wrapper.find('#amount-input').setValue('')
+
+    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+  })
+
+  it('hides the error for an uninitialised required field', async () => {
+    const wrapper = await mountSuspended(NumberField, {
+      props: { ...baseProps, id: 'selic-input', modelValue: null },
+    })
+
+    expect(wrapper.find('.text-rose-700').exists()).toBe(false)
   })
 
   it('does not emit invalid values when rejectInvalid is set', async () => {

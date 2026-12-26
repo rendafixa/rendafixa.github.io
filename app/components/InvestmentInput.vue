@@ -77,6 +77,7 @@ const store = useInvestmentStore()
           unit="% a.a."
           :min="0.01"
           :step="0.01"
+          nullable
         />
         <NumberField
           id="lcx-pre-input"
@@ -86,6 +87,7 @@ const store = useInvestmentStore()
           unit="% a.a."
           :min="0.01"
           :step="0.01"
+          nullable
         />
       </form>
     </div>
