@@ -28,7 +28,7 @@
       <input
         v-else
         :id="id"
-        :value="modelValue ?? ''"
+        :value="draft"
         type="number"
         :min="min"
         :step="step"
@@ -58,6 +58,9 @@
 
 <script setup lang='ts'>
 const model = defineModel<number | null>()
+const emit = defineEmits<{
+  incomplete: [boolean]
+}>()
 
 const props = withDefaults(defineProps<{
   id: string
@@ -75,24 +78,38 @@ const props = withDefaults(defineProps<{
   step: undefined,
 })
 
-// A cleared required field keeps its old model value; track emptiness here so
-// the input can still show the required error without emitting null (which
+// A cleared or rejected required field keeps its old model value; track the
+// displayed draft here so the input does not restore it or emit null (which
 // would re-trigger the DI loading skeleton).
+const draft = ref(props.modelValue == null ? '' : String(props.modelValue))
 const emptyInput = ref(false)
+const rejectedInput = ref(false)
 
-watch(() => props.modelValue, () => {
+watch(() => props.modelValue, (value) => {
+  const parsed = draft.value.trim() === '' ? null : Number(draft.value)
+  if (parsed !== value || emptyInput.value || rejectedInput.value) {
+    draft.value = value == null ? '' : String(value)
+  }
   emptyInput.value = false
+  rejectedInput.value = false
 })
 
-const isValid = computed(() => !emptyInput.value && isPositive(props.modelValue))
+watch([emptyInput, rejectedInput], ([empty, rejected]) => {
+  emit('incomplete', empty || rejected)
+}, { immediate: true })
+
+const isValid = computed(() => !emptyInput.value && !rejectedInput.value && isPositive(props.modelValue))
 const showError = computed(() => {
   return !props.loading
     && !isValid.value
-    && (props.nullable || props.modelValue !== null || emptyInput.value)
+    && (props.nullable || props.modelValue !== null || emptyInput.value || rejectedInput.value)
 })
 const errorId = computed(() => `${props.id.replace(/-input$/, '')}-error`)
 
 const errorMessage = computed(() => {
+  if (rejectedInput.value) {
+    return 'Deve ser um número positivo'
+  }
   const empty = emptyInput.value || props.modelValue === null || props.modelValue === undefined
   if (empty || (!props.nullable && !props.modelValue)) {
     return 'Obrigatório'
@@ -107,15 +124,19 @@ function onInput(event: Event) {
   const raw = (event.target as HTMLInputElement).value
   const parsed = raw.trim() === '' ? null : Number(raw)
   const value = parsed !== null && Number.isFinite(parsed) ? parsed : null
+  draft.value = raw
 
   if (value === null && !props.nullable) {
     emptyInput.value = true
+    rejectedInput.value = false
     return
   }
   emptyInput.value = false
   if (props.rejectInvalid && !isPositive(value)) {
+    rejectedInput.value = true
     return
   }
+  rejectedInput.value = false
 
   model.value = value
 }

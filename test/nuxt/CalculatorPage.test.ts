@@ -4,7 +4,7 @@ import { flushPromises } from '@vue/test-utils'
 import type { VueWrapper } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import IndexPage from '~/pages/index.vue'
-import { useInvestmentStore } from '~/stores/investment'
+import { PeriodTypes, useInvestmentStore } from '~/stores/investment'
 
 function getResultCard(wrapper: VueWrapper, name: string) {
   return wrapper
@@ -185,6 +185,25 @@ describe('Calculator Page — Smoke Tests', () => {
       expect(wrapper.find('#lcx-pre-error').text()).toBe('Deve ser um número positivo')
       expect(getResultCard(wrapper, 'LCI / LCA prefixado')).toBeUndefined()
       expect(wrapper.text()).not.toContain('NaN')
+    })
+  })
+
+  describe('Incomplete Required Inputs', () => {
+    it('withholds results when the period is cleared before changing its unit', async () => {
+      const period = wrapper.find('#period-input')
+
+      await period.setValue('')
+      await wrapper.find('#period-type-input').setValue(PeriodTypes.Months)
+      await waitForReactivity(wrapper)
+
+      expect(wrapper.find('[role="status"]').text()).toContain('Corrija os campos destacados')
+      expect(wrapper.findAll('[data-testid="result-card"]')).toHaveLength(0)
+
+      await wrapper.find('#period-input').setValue(12)
+      await waitForReactivity(wrapper)
+
+      expect(wrapper.find('[role="status"]').exists()).toBe(false)
+      expect(wrapper.findAll('[data-testid="result-card"]').length).toBeGreaterThan(0)
     })
   })
 })

@@ -86,12 +86,22 @@ describe('NumberField — validation', () => {
 
   it('shows the required error when a required field is cleared without emitting null', async () => {
     const wrapper = await mountSuspended(NumberField, { props: baseProps })
+    const input = wrapper.find('#amount-input')
 
-    await wrapper.find('#amount-input').setValue('')
+    await input.setValue('')
 
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    expect((input.element as HTMLInputElement).value).toBe('')
     expect(wrapper.find('#amount-error').text()).toBe('Obrigatório')
     expect(wrapper.find('#amount-input').classes()).toContain('border-rose-600')
+    expect(wrapper.emitted('incomplete')?.at(-1)).toEqual([true])
+
+    await input.setValue('42')
+
+    expect((input.element as HTMLInputElement).value).toBe('42')
+    expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([42])
+    expect(wrapper.emitted('incomplete')?.at(-1)).toEqual([false])
+    expect(wrapper.find('#amount-error').exists()).toBe(false)
   })
 
   it('hides the error for an uninitialised required field', async () => {
@@ -109,11 +119,18 @@ describe('NumberField — validation', () => {
     const input = wrapper.find('#amount-input')
 
     await input.setValue('0')
+    expect((input.element as HTMLInputElement).value).toBe('0')
+    expect(wrapper.find('#amount-error').text()).toBe('Deve ser um número positivo')
+    expect(wrapper.emitted('incomplete')?.at(-1)).toEqual([true])
+
     await input.setValue('-50')
+    expect((input.element as HTMLInputElement).value).toBe('-50')
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
 
     await input.setValue('2000')
     expect(wrapper.emitted('update:modelValue')?.at(-1)).toEqual([2000])
+    expect(wrapper.emitted('incomplete')?.at(-1)).toEqual([false])
+    expect(wrapper.find('#amount-error').exists()).toBe(false)
   })
 })
 

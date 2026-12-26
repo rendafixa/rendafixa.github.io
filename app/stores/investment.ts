@@ -19,9 +19,18 @@ export const useInvestmentStore = defineStore('investment', () => {
   const lcxPre = ref<number | null>(14)
   const poupanca = ref<number | null>(null)
   const selic = ref<number | null>(null)
+  const incompleteFields = ref<string[]>([])
 
   function setPeriodType(newType: PeriodTypes) {
     periodType.value = newType
+  }
+
+  function setFieldIncomplete(id: string, incomplete: boolean) {
+    const next = incompleteFields.value.filter(fieldId => fieldId !== id)
+    if (incomplete) {
+      next.push(id)
+    }
+    incompleteFields.value = next
   }
 
   function initializeStore() {
@@ -45,6 +54,7 @@ export const useInvestmentStore = defineStore('investment', () => {
     lcxPre.value = 14
     poupanca.value = null
     selic.value = null
+    incompleteFields.value = []
   }
 
   return {
@@ -58,7 +68,9 @@ export const useInvestmentStore = defineStore('investment', () => {
     lcxPre,
     poupanca,
     selic,
+    incompleteFields,
     setPeriodType,
+    setFieldIncomplete,
     initializeStore,
     loadIndexes,
     $reset,

@@ -23,6 +23,7 @@ describe('Investment Store', () => {
       lcxPre: 14,
       poupanca: null,
       selic: null,
+      incompleteFields: [],
     })
   })
 
@@ -81,6 +82,7 @@ describe('Investment Store', () => {
       lcxPre: 14,
       poupanca: null,
       selic: null,
+      incompleteFields: [],
     })
   })
 })

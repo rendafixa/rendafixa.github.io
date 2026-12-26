@@ -48,6 +48,7 @@ const rateFields = computed<RateField[]>(() => [
             icon="calendar-outline"
             :min="1"
             class="flex-1"
+            @incomplete="store.setFieldIncomplete('period-input', $event)"
           />
           <PeriodTypeInput />
         </div>
@@ -64,6 +65,7 @@ const rateFields = computed<RateField[]>(() => [
           :nullable="field.nullable"
           :reject-invalid="field.rejectInvalid"
           :loading="field.loading"
+          @incomplete="store.setFieldIncomplete(field.id, $event)"
         />
       </form>
     </div>
