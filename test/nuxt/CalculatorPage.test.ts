@@ -210,11 +210,15 @@ describe('Calculator Page — Smoke Tests', () => {
   })
 
   describe('Result Card Ordering', () => {
-    it('orders result cards from the highest to the lowest Rendimento Líquido', () => {
+    it('orders result cards from the highest to the lowest Rendimento Líquido', async () => {
+      store.$reset()
+      store.initializeStore()
+      await waitForReactivity(wrapper)
+
       const cards = wrapper.findAll('[data-testid="result-card"]')
       const liquidAmounts = cards.map(getLiquidAmount)
 
-      expect(liquidAmounts.length).toBeGreaterThan(1)
+      expect(liquidAmounts).toHaveLength(5)
       expect(liquidAmounts).toEqual([...liquidAmounts].sort((a, b) => b - a))
     })
   })
