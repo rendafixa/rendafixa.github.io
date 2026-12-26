@@ -7,6 +7,10 @@
       Simulação da rentabilidade do seu investimento conforme o tipo de
       aplicação:
     </p>
+    <p class="text-sm text-slate-600 dark:text-slate-400 mb-4">
+      LCI/LCA: títulos emitidos e integralizados a partir de 2027 pagam 5% de IR na fonte; até 31/12/2026, ficam isentos.
+      A calculadora não aplica IOF sobre LCI/LCA: a LCA tem alíquota zero e a LCI segue a tabela geral para resgates em menos de 30 dias.
+    </p>
     <p
       v-if="hasIncompleteInput"
       role="status"
@@ -57,10 +61,6 @@
         >B3 para LCI</a>.
       </p>
       <p class="mt-2">
-        A partir de 1º/01/2027, os rendimentos de LCI/LCA emitidos e integralizados a partir dessa data
-        pagam 5% de IR na fonte. Títulos emitidos e integralizados até 31/12/2026 seguem isentos.
-      </p>
-      <p class="mt-2">
         Para LCI/LCA, não validamos vencimento, liquidez nem condições de resgate. O
         prazo mínimo atual para títulos não indexados a índice de preços é de seis
         meses, conforme a
@@ -70,10 +70,6 @@
           rel="noopener noreferrer"
           class="font-medium text-emerald-700 underline hover:text-emerald-800 dark:text-emerald-300 dark:hover:text-emerald-200"
         >Resolução CMN nº 5.215</a>.
-      </p>
-      <p class="mt-2">
-        IOF: a LCA tem alíquota zero; a LCI segue a tabela geral, que zera no 30º dia.
-        A calculadora não simula resgate antecipado nem negociação no mercado secundário.
       </p>
     </aside>
   </div>

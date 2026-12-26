@@ -155,19 +155,35 @@ describe('Calculator Page — Smoke Tests', () => {
     })
 
     it('toggles the exemption for titles issued and settled by 2026', async () => {
-      const before = getTotalAmount(getResultCard(wrapper, 'LCI / LCA'))
+      const lcxBefore = getResultCard(wrapper, 'LCI / LCA')
+      const lcxPreBefore = getResultCard(wrapper, 'LCI / LCA prefixado')
+      const cdbBefore = getTotalAmount(getResultCard(wrapper, 'CDB / RDB'))
+      const poupancaBefore = getTotalAmount(getResultCard(wrapper, 'Poupança'))
+      const lcxTotalBefore = getTotalAmount(lcxBefore)
+      const lcxLiquidBefore = getLiquidAmount(lcxBefore)
+      const lcxPreTotalBefore = getTotalAmount(lcxPreBefore)
+      const lcxPreLiquidBefore = getLiquidAmount(lcxPreBefore)
       const checkbox = wrapper.find('#lcx-tax-exempt')
 
       expect(checkbox.exists()).toBe(true)
       expect(checkbox.attributes('type')).toBe('checkbox')
       expect((checkbox.element as HTMLInputElement).checked).toBe(false)
+      expect(lcxBefore.text()).toContain('Imposto de Renda')
+      expect(lcxBefore.text()).toContain('5%')
 
       await checkbox.setValue(true)
       await waitForReactivity(wrapper)
 
       expect(store.lcxTaxExempt).toBe(true)
-      const after = getTotalAmount(getResultCard(wrapper, 'LCI / LCA'))
-      expect(after).not.toBe(before)
+      const lcxAfter = getResultCard(wrapper, 'LCI / LCA')
+      const lcxPreAfter = getResultCard(wrapper, 'LCI / LCA prefixado')
+      expect(getTotalAmount(lcxAfter)).not.toBe(lcxTotalBefore)
+      expect(getLiquidAmount(lcxAfter)).toBeGreaterThan(lcxLiquidBefore)
+      expect(getTotalAmount(lcxPreAfter)).not.toBe(lcxPreTotalBefore)
+      expect(getLiquidAmount(lcxPreAfter)).toBeGreaterThan(lcxPreLiquidBefore)
+      expect(lcxAfter.text()).not.toContain('Imposto de Renda')
+      expect(getTotalAmount(getResultCard(wrapper, 'CDB / RDB'))).toBe(cdbBefore)
+      expect(getTotalAmount(getResultCard(wrapper, 'Poupança'))).toBe(poupancaBefore)
     })
   })
 

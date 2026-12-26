@@ -16,8 +16,8 @@
 
     <h3>Tabela regressiva do IR para aplicações de renda fixa</h3>
     <p>
-      Para a maioria das aplicações de renda fixa (CDB, RDB, títulos privados e públicos e fundos de longo prazo), o IR é cobrado de forma
-      regressiva conforme o prazo de investimento:
+      Para a maioria das aplicações de renda fixa (CDB, RDB, títulos privados e públicos, fundos de renda fixa quando não tributados na fonte),
+      o IR é cobrado de forma regressiva conforme o prazo de investimento:
     </p>
     <ul>
       <li>Até 180 dias: <strong>22,5%</strong></li>
@@ -30,7 +30,7 @@
     <p>
       A partir de 1º/01/2027, os rendimentos de LCI, LCA, CRI, CRA e LIG emitidos e integralizados a partir dessa data ficam sujeitos ao
       Imposto de Renda Retido na Fonte (IRRF) à alíquota de <strong>5%</strong>. Os títulos emitidos e integralizados até 31/12/2026 continuam
-      isentos até o vencimento, inclusive se forem vendidos depois no mercado secundário (Lei nº 15.588/2026, arts. 36 a 38).
+      isentos até o vencimento, inclusive se forem vendidos depois no mercado secundário (Lei nº 15.588/2026, arts. 36, 38 e 40, IV).
     </p>
 
     <h3>IOF (resgates em menos de 30 dias)</h3>
@@ -46,8 +46,8 @@
     <h3>Investimentos isentos</h3>
     <ul>
       <li>
-        <strong>LCI / LCA (títulos até 2026):</strong> Letras de Crédito Imobiliário e do Agronegócio emitidas e integralizadas até 31/12/2026 são
-        isentas de IR para pessoa física até o vencimento. Para títulos emitidos e integralizados a partir de 2027, veja a seção acima.
+        <strong>LCI / LCA / CRI / CRA / LIG (títulos até 2026):</strong> títulos emitidos e integralizados até 31/12/2026 são isentos de IR para
+        pessoa física até o vencimento. Para títulos emitidos e integralizados a partir de 2027, veja a seção acima.
       </li>
       <li>
         <strong>Poupança:</strong> Rendimentos de cadernetas de poupança são isentos de IR para pessoa física conforme legislação vigente.
@@ -73,7 +73,7 @@
     </p>
     <ol>
       <li><strong>Dias de aplicação:</strong> 120 dias → alíquota de IR = <strong>22,5%</strong> (conforme tabela regressiva).</li>
-      <li><strong>IOF:</strong> Resgate após 30 dias → IOF = <strong>0%</strong> (sem penalidade de IOF).</li>
+      <li><strong>IOF:</strong> Resgate em 120 dias (a partir do 30º dia) → IOF = <strong>0%</strong> (sem penalidade de IOF).</li>
       <li><strong>Cálculo do IR:</strong> 22,5% × R$ 600 = <strong>R$ 135,00</strong>.</li>
       <li><strong>Rendimento líquido:</strong> R$ 600 − R$ 135 = <strong>R$ 465,00</strong>.</li>
       <li><strong>Saldo final:</strong> R$ 10.000 + R$ 465 = <strong>R$ 10.465,00</strong>.</li>
@@ -104,7 +104,7 @@
     <ol>
       <li><strong>Rendimento bruto:</strong> R$ 600.</li>
       <li><strong>IR:</strong> 5% × R$ 600 = <strong>R$ 30,00</strong> (IRRF para títulos emitidos e integralizados a partir de 2027).</li>
-      <li><strong>IOF:</strong> <strong>R$ 0,00</strong> (resgate após 30 dias; a LCA tem alíquota zero e a LCI segue a tabela geral, que zera no 30º dia).</li>
+      <li><strong>IOF:</strong> <strong>R$ 0,00</strong> (resgate a partir do 30º dia; a LCA tem alíquota zero e a LCI segue a tabela geral, que zera no 30º dia).</li>
       <li><strong>Rendimento líquido:</strong> R$ 600 − R$ 30 = <strong>R$ 570,00</strong>.</li>
       <li><strong>Saldo final:</strong> R$ 10.000 + R$ 570 = <strong>R$ 10.570,00</strong>.</li>
     </ol>
@@ -160,9 +160,8 @@
     <ul>
       <li>As regras tributárias podem mudar; use sempre fontes oficiais para confirmar alíquotas e procedimentos.</li>
       <li>
-        Alguns fundos de investimento têm regime de tributação diferente: fundos de curto prazo têm tabela própria (22,5% até 180 dias e 20%
-        acima de 180 dias), fundos de longo prazo seguem a tabela regressiva e há cobrança antecipada (come-cotas) em maio e novembro. Consulte a
-        documentação do fundo e a CVM.
+        Alguns fundos de investimento têm regime de tributação diferente (por exemplo, fundos listados como tributos na fonte ou tributação equilibrada
+        para fundos de longo prazo). Consulte a documentação do fundo e a CVM.
       </li>
       <li>Para declarar no Imposto de Renda anual, verifique as orientações da Receita Federal sobre rendimentos e IRRF.</li>
     </ul>
@@ -266,7 +265,7 @@
 <script setup lang="ts">
 useSeoMeta({
   title: 'Como Calcular Imposto de Renda sobre Investimentos',
-  description: 'Guia prático para calcular IR e IOF em aplicações financeiras (CDB, LCI/LCA, Poupança) com as regras de 2027 e referências oficiais',
+  description: 'Guia prático para calcular IR e IOF em aplicações financeiras (CDB, LCI/LCA, Poupança) com referências oficiais',
   twitterCard: 'summary_large_image',
   ogImageAlt: 'Cartão de compartilhamento do guia Como Calcular Imposto de Renda sobre Investimentos.',
 })
