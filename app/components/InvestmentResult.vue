@@ -12,7 +12,7 @@
         :aria-controls="contentId"
         @click="isOpen = !isOpen"
       >
-        {{ name }}
+        {{ name || result.label }}
         <span
           class="inline-flex shrink-0 font-normal transition-transform duration-300 ease-in-out motion-reduce:transition-none"
           :class="{ 'rotate-180': isOpen }"
@@ -79,7 +79,7 @@
             <div class="relative h-3 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
               <div
                 class="absolute inset-y-0 left-0 bg-emerald-500 dark:bg-emerald-400 transition-all duration-500 ease-out rounded-full"
-                :style="{ width: `${Math.min(totalProfitPercentage, 100)}%` }"
+                :style="{ width: `${Math.min(result.netProfitPercentage, 100)}%` }"
               />
             </div>
           </div>
@@ -125,7 +125,7 @@
               <div class="flex items-center gap-2 flex-1">
                 <span class="text-sm text-slate-600 dark:text-slate-400">Imposto de Renda</span>
                 <span
-                  v-if="!!taxPercentage"
+                  v-if="result.taxPercentage"
                   class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-200 dark:bg-rose-900/40 text-rose-900 dark:text-rose-200"
                 >
                   {{ taxPercentageDisplay }}
@@ -150,6 +150,7 @@
 
 <script setup lang='ts'>
 import { computed, ref, useId } from 'vue'
+import type { SimulationProduct } from '~/src/simulation'
 
 const isOpen = ref(true)
 const contentId = useId()
@@ -172,55 +173,22 @@ const filters = {
   },
 }
 
-const props = defineProps({
-  loading: Boolean,
-  name: {
-    type: String,
-    required: true,
-    validator: (content: string) => !!content,
-  },
-  amount: {
-    type: Number,
-    required: true,
-    validator: (value: number) => Number.parseFloat(value.toString()) > 0,
-  },
-  interestAmount: {
-    type: Number,
-    required: true,
-  },
-  taxAmount: {
-    type: Number,
-    required: false,
-    default: null,
-  },
-  taxPercentage: {
-    type: Number,
-    required: false,
-    default: null,
-    validator: (value: number | null) => (value === null ? true : Number.isFinite(value) && value > 0),
-  },
-  iofAmount: {
-    type: Number,
-    required: false,
-    default: null,
-  },
-})
+const props = defineProps<{
+  result: SimulationProduct
+  name?: string
+}>()
 
-const hasInterestAmount = computed(() => props.interestAmount !== 0)
-const hasTaxAmount = computed(() => props.taxAmount !== null && props.taxAmount !== undefined && props.taxAmount !== 0)
-const hasIofAmount = computed(() => props.iofAmount !== null && props.iofAmount !== undefined && props.iofAmount !== 0)
+const hasInterestAmount = computed(() => props.result.interestAmount !== 0)
+const hasTaxAmount = computed(() => props.result.taxAmount !== undefined && props.result.taxAmount !== 0)
+const hasIofAmount = computed(() => props.result.iofAmount !== undefined && props.result.iofAmount !== 0)
 const hasDeductions = computed(() => hasTaxAmount.value || hasIofAmount.value)
 
-const totalProfit = computed(() => props.interestAmount - props.iofAmount - (props.taxAmount ?? 0))
-const totalAmount = computed(() => props.amount + totalProfit.value)
-const totalProfitPercentage = computed(() => (totalProfit.value / props.amount) * 100)
-
-const taxPercentageDisplay = computed(() => filters.percent(props.taxPercentage))
-const taxAmountDisplay = computed(() => filters.currency(props.taxAmount))
-const amountDisplay = computed(() => filters.currency(props.amount))
-const iofAmountDisplay = computed(() => filters.currency(props.iofAmount))
-const liquidAmountDisplay = computed(() => filters.currency(totalProfit.value))
-const totalAmountDisplay = computed(() => filters.currency(totalAmount.value))
-const interestAmountDisplay = computed(() => filters.currency(props.interestAmount))
-const totalProfitPercentageDisplay = computed(() => filters.percent(totalProfitPercentage.value))
+const taxPercentageDisplay = computed(() => filters.percent(props.result.taxPercentage ?? 0))
+const taxAmountDisplay = computed(() => filters.currency(props.result.taxAmount ?? 0))
+const amountDisplay = computed(() => filters.currency(props.result.amount))
+const iofAmountDisplay = computed(() => filters.currency(props.result.iofAmount ?? 0))
+const liquidAmountDisplay = computed(() => filters.currency(props.result.netProfit))
+const totalAmountDisplay = computed(() => filters.currency(props.result.netAmount))
+const interestAmountDisplay = computed(() => filters.currency(props.result.interestAmount))
+const totalProfitPercentageDisplay = computed(() => filters.percent(props.result.netProfitPercentage))
 </script>

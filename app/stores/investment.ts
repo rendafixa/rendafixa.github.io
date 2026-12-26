@@ -1,12 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import indicadores from '~/assets/indicadores.json'
-
-export enum PeriodTypes {
-  Days = 'dias',
-  Months = 'meses',
-  Years = 'anos',
-}
+import { PeriodTypes } from '~/src/period'
 
 export const useInvestmentStore = defineStore('investment', () => {
   const amount = ref(1000)

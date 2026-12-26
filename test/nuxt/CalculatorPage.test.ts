@@ -4,7 +4,8 @@ import { flushPromises } from '@vue/test-utils'
 import type { VueWrapper } from '@vue/test-utils'
 import { nextTick } from 'vue'
 import IndexPage from '~/pages/index.vue'
-import { PeriodTypes, useInvestmentStore } from '~/stores/investment'
+import { PeriodTypes } from '~/src/period'
+import { useInvestmentStore } from '~/stores/investment'
 
 function getResultCard(wrapper: VueWrapper, name: string) {
   return wrapper
@@ -60,6 +61,21 @@ describe('Calculator Page — Smoke Tests', () => {
       const total = getTotalAmount(getResultCard(wrapper, 'Poupança'))
       expect(total).not.toBe('')
       expect(total).toMatch(/R\$/)
+    })
+
+    it('keeps result cards rendered while rates are still loading', async () => {
+      store.di = null
+      store.poupanca = null
+      await waitForReactivity(wrapper)
+
+      expect(wrapper.findAll('[data-testid="result-card"]')).toHaveLength(5)
+    })
+
+    it('keeps result cards rendered when DI is zero', async () => {
+      store.di = 0
+      await waitForReactivity(wrapper)
+
+      expect(wrapper.findAll('[data-testid="result-card"]')).toHaveLength(5)
     })
   })
 

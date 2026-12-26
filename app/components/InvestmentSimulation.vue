@@ -19,47 +19,16 @@
         :points="progression"
         class="mb-4"
       />
-      <InvestmentResult
-        name="Poupança"
-        :amount="investment.amount"
-        :interest-amount="resultPoupanca.interestAmount"
-        :loading="!investment.poupanca"
-        class="mb-2"
-      />
-      <InvestmentResult
-        name="CDB / RDB"
-        :amount="investment.amount"
-        :interest-amount="resultCDB.interestAmount"
-        :tax-amount="resultCDB.taxAmount"
-        :tax-percentage="resultCDB.taxPercentage"
-        :loading="!investment.di"
-        :iof-amount="resultCDB.iofAmount"
-        class="mb-2"
-      />
-      <InvestmentResult
-        v-if="resultCdbPre"
-        name="CDB / RDB prefixado"
-        :amount="investment.amount"
-        :interest-amount="resultCdbPre.interestAmount"
-        :tax-amount="resultCdbPre.taxAmount"
-        :tax-percentage="resultCdbPre.taxPercentage"
-        :iof-amount="resultCdbPre.iofAmount"
-        class="mb-2"
-      />
-      <InvestmentResult
-        name="LCI / LCA"
-        :amount="investment.amount"
-        :interest-amount="resultLcx.interestAmount"
-        :loading="!investment.di"
-        class="mb-2"
-      />
-      <InvestmentResult
-        v-if="resultLcxPre"
-        name="LCI / LCA prefixado"
-        :amount="investment.amount"
-        :interest-amount="resultLcxPre.interestAmount"
-        class="mb-4"
-      />
+      <div
+        v-if="products.length"
+        class="mb-4 space-y-2"
+      >
+        <InvestmentResult
+          v-for="product in products"
+          :key="product.key"
+          :result="product"
+        />
+      </div>
     </template>
     <aside
       aria-label="Premissas da simulação prefixada"
@@ -105,96 +74,34 @@
 import InvestmentResult from '~/components/InvestmentResult.vue'
 import InvestmentChart from '~/components/InvestmentChart.vue'
 import { computed } from 'vue'
-import { getCDBResult } from '~/src/cdb'
-import { getLcxResult } from '~/src/lcx'
-import { getPoupancaResult } from '~/src/poupanca'
-import { getPrefixadoCdbResult, getPrefixadoLcxResult } from '~/src/prefixado'
-import { getNetProgression } from '~/src/progression'
+import { getSimulation } from '~/src/simulation'
 import { isPositiveNumber } from '~/src/number'
-import { PeriodTypes, useInvestmentStore } from '~/stores/investment'
+import { useInvestmentStore } from '~/stores/investment'
 
 const investment = useInvestmentStore()
 
-const periodMultiplier = {
-  [PeriodTypes.Days]: 1,
-  [PeriodTypes.Months]: 365 / 12,
-  [PeriodTypes.Years]: 365,
-}
-
 const hasIncompleteInput = computed(() => investment.incompleteFields.length > 0)
 
-const progression = computed(() => {
-  if (
-    hasIncompleteInput.value
-    || !isPositiveNumber(investment.poupanca)
-    || !isPositiveNumber(investment.di)
-  ) {
-    return []
+const ready = computed(() => isPositiveNumber(investment.poupanca) && isPositiveNumber(investment.di))
+
+const simulation = computed(() => {
+  if (hasIncompleteInput.value) {
+    return null
   }
 
-  return getNetProgression({
+  return getSimulation({
     amount: investment.amount,
-    di: investment.di,
-    periodDays: getDurationInDays(),
+    di: investment.di ?? 0,
+    period: investment.period,
+    periodType: investment.periodType,
     cdbIndex: investment.cdb,
     lcxIndex: investment.lcx,
-    poupancaIndex: investment.poupanca,
+    poupancaIndex: investment.poupanca ?? 0,
     cdbPreIndex: investment.cdbPre,
     lcxPreIndex: investment.lcxPre,
   })
 })
 
-const resultCDB = computed(() => {
-  return getCDBResult(
-    investment.amount,
-    investment.di,
-    investment.cdb,
-    getDurationInDays(),
-  )
-})
-
-const resultLcx = computed(() => {
-  return getLcxResult(
-    investment.amount,
-    investment.di,
-    investment.lcx,
-    getDurationInDays(),
-  )
-})
-
-const resultPoupanca = computed(() => {
-  return getPoupancaResult(
-    investment.amount,
-    investment.poupanca,
-    getDurationInDays(),
-  )
-})
-
-const resultCdbPre = computed(() => {
-  if (!isPositiveNumber(investment.cdbPre)) {
-    return null
-  }
-
-  return getPrefixadoCdbResult(
-    investment.amount,
-    investment.cdbPre,
-    getDurationInDays(),
-  )
-})
-
-const resultLcxPre = computed(() => {
-  if (!isPositiveNumber(investment.lcxPre)) {
-    return null
-  }
-
-  return getPrefixadoLcxResult(
-    investment.amount,
-    investment.lcxPre,
-    getDurationInDays(),
-  )
-})
-
-function getDurationInDays() {
-  return Math.floor(investment.period * periodMultiplier[investment.periodType])
-}
+const progression = computed(() => ready.value ? simulation.value?.progression ?? [] : [])
+const products = computed(() => simulation.value?.progression.at(-1)?.products ?? [])
 </script>

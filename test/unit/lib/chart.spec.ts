@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import type { ChartOptions } from 'chart.js'
 import { buildProgressionDatasets, buildProgressionOptions, formatBRL, seriesLabels } from '../../../app/lib/chart'
-import type { ProgressionPoint } from '../../../app/src/progression'
+import type { ProductKey, SimulationDay, SimulationProduct } from '../../../app/src/simulation'
 import type { ChartColors } from '../../../app/lib/chart'
 
 const colors: ChartColors = {
@@ -17,15 +17,37 @@ const colors: ChartColors = {
   tooltipText: '#f8fafc',
 }
 
-const taxedPoints: ProgressionPoint[] = [
-  { day: 0, poupanca: 1000, cdb: 1000, lcx: 1000 },
-  { day: 30, poupanca: 1000, cdb: 1003.2, lcx: 1005.1 },
-  { day: 60, poupanca: 1005.1, cdb: 1006.4, lcx: 1010.2 },
+function product(key: ProductKey, netAmount: number): SimulationProduct {
+  return {
+    key,
+    label: seriesLabels[key],
+    amount: 1000,
+    interestAmount: 0,
+    netProfit: 0,
+    netProfitPercentage: 0,
+    netAmount,
+  }
+}
+
+function day(dayNumber: number, values: Partial<Record<ProductKey, number>>): SimulationDay {
+  const order: ProductKey[] = ['poupanca', 'cdb', 'cdbPre', 'lcx', 'lcxPre']
+  return {
+    day: dayNumber,
+    products: order
+      .filter(key => values[key] !== undefined)
+      .map(key => product(key, values[key]!)),
+  }
+}
+
+const taxedDays: SimulationDay[] = [
+  day(0, { poupanca: 1000, cdb: 1000, lcx: 1000 }),
+  day(30, { poupanca: 1000, cdb: 1003.2, lcx: 1005.1 }),
+  day(60, { poupanca: 1005.1, cdb: 1006.4, lcx: 1010.2 }),
 ]
 
-const pointsWithPrefixado: ProgressionPoint[] = [
-  { day: 0, poupanca: 1000, cdb: 1000, cdbPre: 1000, lcx: 1000, lcxPre: 1000 },
-  { day: 60, poupanca: 1005.1, cdb: 1006.4, cdbPre: 1022.3, lcx: 1010.2, lcxPre: 1023.5 },
+const daysWithPrefixado: SimulationDay[] = [
+  day(0, { poupanca: 1000, cdb: 1000, cdbPre: 1000, lcx: 1000, lcxPre: 1000 }),
+  day(60, { poupanca: 1005.1, cdb: 1006.4, cdbPre: 1022.3, lcx: 1010.2, lcxPre: 1023.5 }),
 ]
 
 describe('formatBRL', () => {
@@ -37,7 +59,7 @@ describe('formatBRL', () => {
 
 describe('buildProgressionDatasets', () => {
   it('builds one dataset per available series', () => {
-    const datasets = buildProgressionDatasets(taxedPoints, colors)
+    const datasets = buildProgressionDatasets(taxedDays, colors)
 
     expect(datasets.map(dataset => dataset.label)).toEqual([
       seriesLabels.poupanca,
@@ -52,7 +74,7 @@ describe('buildProgressionDatasets', () => {
   })
 
   it('adds prefixado datasets only when their points are present', () => {
-    const datasets = buildProgressionDatasets(pointsWithPrefixado, colors)
+    const datasets = buildProgressionDatasets(daysWithPrefixado, colors)
 
     expect(datasets).toHaveLength(5)
     expect(datasets.map(dataset => dataset.label)).toEqual([
@@ -69,7 +91,7 @@ describe('buildProgressionDatasets', () => {
   })
 
   it('styles each series as a line-only trace with its palette colour', () => {
-    const datasets = buildProgressionDatasets(taxedPoints, colors)
+    const datasets = buildProgressionDatasets(taxedDays, colors)
 
     for (const dataset of datasets) {
       expect(dataset.fill).toBe(false)

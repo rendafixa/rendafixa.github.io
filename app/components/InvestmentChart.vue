@@ -14,7 +14,7 @@ import {
 } from 'chart.js'
 import type { ChartColors } from '~/lib/chart'
 import { buildProgressionDatasets, buildProgressionOptions } from '~/lib/chart'
-import type { ProgressionPoint } from '~/src/progression'
+import type { SimulationDay } from '~/src/simulation'
 import { useTheme } from '~/composables/useTheme'
 
 ChartJS.register(
@@ -65,7 +65,7 @@ ChartJS.register(
 
 <script setup lang='ts'>
 const props = defineProps<{
-  points: ProgressionPoint[]
+  points: SimulationDay[]
 }>()
 
 const { isDark } = useTheme()
