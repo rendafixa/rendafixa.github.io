@@ -104,7 +104,9 @@ const simulation = computed(() => {
 })
 
 const progression = computed(() => ready.value ? simulation.value?.progression ?? [] : [])
-const products = computed(() => simulation.value?.progression.at(-1)?.products ?? [])
+// cards read best-first; the chart keeps the fixed series order from the progression
+const products = computed(() =>
+  [...simulation.value?.progression.at(-1)?.products ?? []].sort((a, b) => b.netProfit - a.netProfit))
 // 1% headroom so the best product doesn't hit full width
 const maxReturnPercentage = computed(() => barScaleMax(products.value.map(product => product.netProfitPercentage)))
 </script>
