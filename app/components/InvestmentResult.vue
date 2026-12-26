@@ -62,7 +62,10 @@
                   Rendimento Líquido
                 </p>
               </div>
-              <p class="text-2xl font-bold text-emerald-700 dark:text-emerald-300">
+              <p
+                data-testid="result-liquid-amount"
+                class="text-2xl font-bold text-emerald-700 dark:text-emerald-300"
+              >
                 {{ liquidAmountDisplay }}
               </p>
             </div>

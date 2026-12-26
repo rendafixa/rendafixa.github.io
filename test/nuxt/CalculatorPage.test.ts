@@ -17,6 +17,11 @@ function getTotalAmount(card: VueWrapper) {
   return card.find('[data-testid="result-total-amount"]').text()
 }
 
+function getLiquidAmount(card: VueWrapper) {
+  const text = card.find('[data-testid="result-liquid-amount"]').text()
+  return Number(text.replace(/[^\d,-]/g, '').replace(/\./g, '').replace(',', '.'))
+}
+
 // Helper to ensure all reactivity has settled
 async function waitForReactivity(_wrapper: VueWrapper) {
   await flushPromises()
@@ -201,6 +206,20 @@ describe('Calculator Page — Smoke Tests', () => {
       expect(wrapper.find('#lcx-pre-error').text()).toBe('Deve ser um número positivo')
       expect(getResultCard(wrapper, 'LCI / LCA prefixado')).toBeUndefined()
       expect(wrapper.text()).not.toContain('NaN')
+    })
+  })
+
+  describe('Result Card Ordering', () => {
+    it('orders result cards from the highest to the lowest Rendimento Líquido', async () => {
+      store.$reset()
+      store.initializeStore()
+      await waitForReactivity(wrapper)
+
+      const cards = wrapper.findAll('[data-testid="result-card"]')
+      const liquidAmounts = cards.map(getLiquidAmount)
+
+      expect(liquidAmounts).toHaveLength(5)
+      expect(liquidAmounts).toEqual([...liquidAmounts].sort((a, b) => b - a))
     })
   })
 
