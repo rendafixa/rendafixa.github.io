@@ -1,13 +1,9 @@
 <script setup lang='ts'>
-import AmountInput from '~/components/investment/AmountInput.vue'
-import IndexDiInput from '~/components/investment/IndexDiInput.vue'
-import IndexSelicInput from '~/components/investment/IndexSelicInput.vue'
-import IndexCdbInput from '~/components/investment/IndexCdbInput.vue'
-import IndexLcxInput from '~/components/investment/IndexLcxInput.vue'
-import IndexCdbPreInput from '~/components/investment/IndexCdbPreInput.vue'
-import IndexLcxPreInput from '~/components/investment/IndexLcxPreInput.vue'
-import PeriodInput from './investment/PeriodInput.vue'
+import NumberField from '~/components/investment/NumberField.vue'
 import PeriodTypeInput from './investment/PeriodTypeInput.vue'
+import { useInvestmentStore } from '~/stores/investment'
+
+const store = useInvestmentStore()
 </script>
 
 <template>
@@ -19,17 +15,78 @@ import PeriodTypeInput from './investment/PeriodTypeInput.vue'
     </div>
     <div class="px-6 py-4">
       <form @submit.prevent>
-        <AmountInput />
+        <NumberField
+          id="amount-input"
+          v-model="store.amount"
+          label="Valor da Aplicação"
+          icon="cash-outline"
+          unit="R$ ,00"
+          :min="1"
+          reject-invalid
+        />
         <div class="period-container">
-          <PeriodInput />
+          <NumberField
+            id="period-input"
+            v-model="store.period"
+            label="Vencimento"
+            icon="calendar-outline"
+            :min="1"
+            class="flex-1"
+          />
           <PeriodTypeInput />
         </div>
-        <IndexDiInput />
-        <IndexSelicInput />
-        <IndexCdbInput />
-        <IndexLcxInput />
-        <IndexCdbPreInput />
-        <IndexLcxPreInput />
+        <NumberField
+          id="di-input"
+          v-model="store.di"
+          label="Taxa DI"
+          icon="calculator-outline"
+          unit="% ao ano"
+          :min="0"
+          :step="0.01"
+          :loading="store.di === null"
+        />
+        <NumberField
+          id="selic-input"
+          v-model="store.selic"
+          label="Taxa SELIC"
+          icon="calculator-outline"
+          unit="% ao ano"
+          :min="0"
+        />
+        <NumberField
+          id="cdb-input"
+          v-model="store.cdb"
+          label="CDB/RDB/LC"
+          icon="calculator-outline"
+          unit="% DI"
+          :min="0"
+        />
+        <NumberField
+          id="lcx-input"
+          v-model="store.lcx"
+          label="LCI/LCA"
+          icon="calculator-outline"
+          unit="% DI"
+          :min="0"
+        />
+        <NumberField
+          id="cdb-pre-input"
+          v-model="store.cdbPre"
+          label="CDB/RDB prefixado"
+          icon="calculator-outline"
+          unit="% a.a."
+          :min="0.01"
+          :step="0.01"
+        />
+        <NumberField
+          id="lcx-pre-input"
+          v-model="store.lcxPre"
+          label="LCI/LCA prefixado"
+          icon="calculator-outline"
+          unit="% a.a."
+          :min="0.01"
+          :step="0.01"
+        />
       </form>
     </div>
   </div>
