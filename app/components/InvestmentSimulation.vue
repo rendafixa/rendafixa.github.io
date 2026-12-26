@@ -7,51 +7,60 @@
       Simulação da rentabilidade do seu investimento conforme o tipo de
       aplicação:
     </p>
-    <InvestmentChart
-      :points="progression"
-      class="mb-4"
-    />
-    <InvestmentResult
-      name="Poupança"
-      :amount="investment.amount"
-      :interest-amount="resultPoupanca.interestAmount"
-      :loading="!investment.poupanca"
-      class="mb-2"
-    />
-    <InvestmentResult
-      name="CDB / RDB"
-      :amount="investment.amount"
-      :interest-amount="resultCDB.interestAmount"
-      :tax-amount="resultCDB.taxAmount"
-      :tax-percentage="resultCDB.taxPercentage"
-      :loading="!investment.di"
-      :iof-amount="resultCDB.iofAmount"
-      class="mb-2"
-    />
-    <InvestmentResult
-      v-if="resultCdbPre"
-      name="CDB / RDB prefixado"
-      :amount="investment.amount"
-      :interest-amount="resultCdbPre.interestAmount"
-      :tax-amount="resultCdbPre.taxAmount"
-      :tax-percentage="resultCdbPre.taxPercentage"
-      :iof-amount="resultCdbPre.iofAmount"
-      class="mb-2"
-    />
-    <InvestmentResult
-      name="LCI / LCA"
-      :amount="investment.amount"
-      :interest-amount="resultLcx.interestAmount"
-      :loading="!investment.di"
-      class="mb-2"
-    />
-    <InvestmentResult
-      v-if="resultLcxPre"
-      name="LCI / LCA prefixado"
-      :amount="investment.amount"
-      :interest-amount="resultLcxPre.interestAmount"
-      class="mb-4"
-    />
+    <p
+      v-if="hasIncompleteInput"
+      role="status"
+      class="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900 dark:border-amber-900/70 dark:bg-amber-950/30 dark:text-amber-200"
+    >
+      Corrija os campos destacados para atualizar a simulação.
+    </p>
+    <template v-else>
+      <InvestmentChart
+        :points="progression"
+        class="mb-4"
+      />
+      <InvestmentResult
+        name="Poupança"
+        :amount="investment.amount"
+        :interest-amount="resultPoupanca.interestAmount"
+        :loading="!investment.poupanca"
+        class="mb-2"
+      />
+      <InvestmentResult
+        name="CDB / RDB"
+        :amount="investment.amount"
+        :interest-amount="resultCDB.interestAmount"
+        :tax-amount="resultCDB.taxAmount"
+        :tax-percentage="resultCDB.taxPercentage"
+        :loading="!investment.di"
+        :iof-amount="resultCDB.iofAmount"
+        class="mb-2"
+      />
+      <InvestmentResult
+        v-if="resultCdbPre"
+        name="CDB / RDB prefixado"
+        :amount="investment.amount"
+        :interest-amount="resultCdbPre.interestAmount"
+        :tax-amount="resultCdbPre.taxAmount"
+        :tax-percentage="resultCdbPre.taxPercentage"
+        :iof-amount="resultCdbPre.iofAmount"
+        class="mb-2"
+      />
+      <InvestmentResult
+        name="LCI / LCA"
+        :amount="investment.amount"
+        :interest-amount="resultLcx.interestAmount"
+        :loading="!investment.di"
+        class="mb-2"
+      />
+      <InvestmentResult
+        v-if="resultLcxPre"
+        name="LCI / LCA prefixado"
+        :amount="investment.amount"
+        :interest-amount="resultLcxPre.interestAmount"
+        class="mb-4"
+      />
+    </template>
     <aside
       aria-label="Premissas da simulação prefixada"
       class="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-slate-700 dark:border-amber-900/70 dark:bg-amber-950/30 dark:text-slate-300"
@@ -111,9 +120,12 @@ const periodMultiplier = {
   [PeriodTypes.Years]: 365,
 }
 
+const hasIncompleteInput = computed(() => investment.incompleteFields.length > 0)
+
 const progression = computed(() => {
   if (
-    !isPositiveFinite(investment.poupanca)
+    hasIncompleteInput.value
+    || !isPositiveFinite(investment.poupanca)
     || !isPositiveFinite(investment.di)
   ) {
     return []

@@ -23,19 +23,20 @@ describe('Investment Store', () => {
       lcxPre: 14,
       poupanca: null,
       selic: null,
+      incompleteFields: [],
     })
   })
 
-  it('updates state through its actions', () => {
-    store.setAmount(2500)
-    store.setCdb(110)
-    store.setDi(12)
-    store.setPeriod(18)
+  it('updates state through direct assignment and setPeriodType', () => {
+    store.amount = 2500
+    store.cdb = 110
+    store.di = 12
+    store.period = 18
     store.setPeriodType(PeriodTypes.Months)
-    store.setLcx(95)
-    store.setCdbPre(13.25)
-    store.setLcxPre(null)
-    store.setSelic(10)
+    store.lcx = 95
+    store.cdbPre = 13.25
+    store.lcxPre = null
+    store.selic = 10
 
     expect(store.amount).toBe(2500)
     expect(store.cdb).toBe(110)
@@ -48,14 +49,6 @@ describe('Investment Store', () => {
     expect(store.selic).toBe(10)
   })
 
-  it('normalizes non-finite prefixado rates to null', () => {
-    store.setCdbPre(Number.NaN)
-    store.setLcxPre(Number.POSITIVE_INFINITY)
-
-    expect(store.cdbPre).toBeNull()
-    expect(store.lcxPre).toBeNull()
-  })
-
   it('initializes the bundled market indexes', () => {
     store.initializeStore()
 
@@ -65,16 +58,16 @@ describe('Investment Store', () => {
   })
 
   it('resets all state to its initial values', () => {
-    store.setAmount(2500)
-    store.setCdb(110)
-    store.setDi(12)
-    store.setPeriod(18)
+    store.amount = 2500
+    store.cdb = 110
+    store.di = 12
+    store.period = 18
     store.setPeriodType(PeriodTypes.Years)
-    store.setLcx(95)
-    store.setCdbPre(null)
-    store.setLcxPre(12)
+    store.lcx = 95
+    store.cdbPre = null
+    store.lcxPre = 12
     store.poupanca = 8
-    store.setSelic(10)
+    store.selic = 10
 
     store.$reset()
 
@@ -89,6 +82,7 @@ describe('Investment Store', () => {
       lcxPre: 14,
       poupanca: null,
       selic: null,
+      incompleteFields: [],
     })
   })
 })

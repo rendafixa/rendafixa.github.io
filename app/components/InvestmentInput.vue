@@ -1,13 +1,34 @@
 <script setup lang='ts'>
-import AmountInput from '~/components/investment/AmountInput.vue'
-import IndexDiInput from '~/components/investment/IndexDiInput.vue'
-import IndexSelicInput from '~/components/investment/IndexSelicInput.vue'
-import IndexCdbInput from '~/components/investment/IndexCdbInput.vue'
-import IndexLcxInput from '~/components/investment/IndexLcxInput.vue'
-import IndexCdbPreInput from '~/components/investment/IndexCdbPreInput.vue'
-import IndexLcxPreInput from '~/components/investment/IndexLcxPreInput.vue'
-import PeriodInput from './investment/PeriodInput.vue'
+import NumberField from '~/components/investment/NumberField.vue'
 import PeriodTypeInput from './investment/PeriodTypeInput.vue'
+import { useInvestmentStore } from '~/stores/investment'
+
+const store = useInvestmentStore()
+
+type RateKey = 'amount' | 'di' | 'selic' | 'cdb' | 'lcx' | 'cdbPre' | 'lcxPre'
+
+interface RateField {
+  key: RateKey
+  id: string
+  label: string
+  icon: string
+  unit?: string
+  min?: number
+  step?: number
+  nullable?: boolean
+  rejectInvalid?: boolean
+  loading?: boolean
+}
+
+const rateFields = computed<RateField[]>(() => [
+  { key: 'amount', id: 'amount-input', label: 'Valor da Aplicação', icon: 'cash-outline', unit: 'R$ ,00', min: 1, rejectInvalid: true },
+  { key: 'di', id: 'di-input', label: 'Taxa DI', icon: 'calculator-outline', unit: '% ao ano', min: 0, step: 0.01, loading: store.di === null && store.selic === null },
+  { key: 'selic', id: 'selic-input', label: 'Taxa SELIC', icon: 'calculator-outline', unit: '% ao ano', min: 0 },
+  { key: 'cdb', id: 'cdb-input', label: 'CDB/RDB/LC', icon: 'calculator-outline', unit: '% DI', min: 0 },
+  { key: 'lcx', id: 'lcx-input', label: 'LCI/LCA', icon: 'calculator-outline', unit: '% DI', min: 0 },
+  { key: 'cdbPre', id: 'cdb-pre-input', label: 'CDB/RDB prefixado', icon: 'calculator-outline', unit: '% a.a.', min: 0.01, step: 0.01, nullable: true },
+  { key: 'lcxPre', id: 'lcx-pre-input', label: 'LCI/LCA prefixado', icon: 'calculator-outline', unit: '% a.a.', min: 0.01, step: 0.01, nullable: true },
+])
 </script>
 
 <template>
@@ -19,17 +40,33 @@ import PeriodTypeInput from './investment/PeriodTypeInput.vue'
     </div>
     <div class="px-6 py-4">
       <form @submit.prevent>
-        <AmountInput />
         <div class="period-container">
-          <PeriodInput />
+          <NumberField
+            id="period-input"
+            v-model="store.period"
+            label="Vencimento"
+            icon="calendar-outline"
+            :min="1"
+            class="flex-1"
+            @incomplete="store.setFieldIncomplete('period-input', $event)"
+          />
           <PeriodTypeInput />
         </div>
-        <IndexDiInput />
-        <IndexSelicInput />
-        <IndexCdbInput />
-        <IndexLcxInput />
-        <IndexCdbPreInput />
-        <IndexLcxPreInput />
+        <NumberField
+          v-for="field in rateFields"
+          :id="field.id"
+          :key="field.id"
+          v-model="store[field.key]"
+          :label="field.label"
+          :icon="field.icon"
+          :unit="field.unit"
+          :min="field.min"
+          :step="field.step"
+          :nullable="field.nullable"
+          :reject-invalid="field.rejectInvalid"
+          :loading="field.loading"
+          @incomplete="store.setFieldIncomplete(field.id, $event)"
+        />
       </form>
     </div>
   </div>
