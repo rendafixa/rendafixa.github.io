@@ -27,6 +27,7 @@
           v-for="product in products"
           :key="product.key"
           :result="product"
+          :max-return-percentage="maxReturnPercentage"
         />
       </div>
     </template>
@@ -75,7 +76,7 @@ import InvestmentResult from '~/components/InvestmentResult.vue'
 import InvestmentChart from '~/components/InvestmentChart.vue'
 import { computed } from 'vue'
 import { getSimulation } from '~/src/simulation'
-import { isPositiveNumber } from '~/src/number'
+import { barScaleMax, isPositiveNumber } from '~/src/number'
 import { useInvestmentStore } from '~/stores/investment'
 
 const investment = useInvestmentStore()
@@ -104,4 +105,6 @@ const simulation = computed(() => {
 
 const progression = computed(() => ready.value ? simulation.value?.progression ?? [] : [])
 const products = computed(() => simulation.value?.progression.at(-1)?.products ?? [])
+// 1% headroom so the best product doesn't hit full width
+const maxReturnPercentage = computed(() => barScaleMax(products.value.map(product => product.netProfitPercentage)))
 </script>

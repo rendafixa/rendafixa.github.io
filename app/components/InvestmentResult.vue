@@ -79,7 +79,7 @@
             <div class="relative h-3 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
               <div
                 class="absolute inset-y-0 left-0 bg-emerald-500 dark:bg-emerald-400 transition-all duration-500 ease-out rounded-full"
-                :style="{ width: `${Math.min(result.netProfitPercentage, 100)}%` }"
+                :style="{ width: `${barWidthPercentage}%` }"
               />
             </div>
           </div>
@@ -151,6 +151,7 @@
 <script setup lang='ts'>
 import { computed, ref, useId } from 'vue'
 import type { SimulationProduct } from '~/src/simulation'
+import { relativeWidthPercentage } from '~/src/number'
 
 const isOpen = ref(true)
 const contentId = useId()
@@ -173,10 +174,13 @@ const filters = {
   },
 }
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   result: SimulationProduct
   name?: string
-}>()
+  maxReturnPercentage?: number
+}>(), {
+  maxReturnPercentage: 100,
+})
 
 const hasInterestAmount = computed(() => props.result.interestAmount !== 0)
 const hasTaxAmount = computed(() => props.result.taxAmount !== undefined && props.result.taxAmount !== 0)
@@ -191,4 +195,5 @@ const liquidAmountDisplay = computed(() => filters.currency(props.result.netProf
 const totalAmountDisplay = computed(() => filters.currency(props.result.netAmount))
 const interestAmountDisplay = computed(() => filters.currency(props.result.interestAmount))
 const totalProfitPercentageDisplay = computed(() => filters.percent(props.result.netProfitPercentage))
+const barWidthPercentage = computed(() => relativeWidthPercentage(props.result.netProfitPercentage, props.maxReturnPercentage))
 </script>
