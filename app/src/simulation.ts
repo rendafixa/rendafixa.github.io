@@ -25,6 +25,7 @@ export interface SimulationInput {
   poupancaIndex: number
   cdbPreIndex?: number | null
   lcxPreIndex?: number | null
+  lcxTaxExempt?: boolean
 }
 
 export interface SimulationProduct {
@@ -96,13 +97,17 @@ function evaluateDay(input: SimulationInput, day: number): SimulationProduct[] {
     ))
   }
 
-  products.push(buildProduct('lcx', input.amount, getLcxResult(input.amount, input.di, input.lcxIndex, day)))
+  products.push(buildProduct(
+    'lcx',
+    input.amount,
+    getLcxResult(input.amount, input.di, input.lcxIndex, day, input.lcxTaxExempt),
+  ))
 
   if (isPositiveNumber(input.lcxPreIndex)) {
     products.push(buildProduct(
       'lcxPre',
       input.amount,
-      getPrefixadoLcxResult(input.amount, input.lcxPreIndex, day),
+      getPrefixadoLcxResult(input.amount, input.lcxPreIndex, day, input.lcxTaxExempt),
     ))
   }
 

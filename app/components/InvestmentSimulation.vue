@@ -57,6 +57,10 @@
         >B3 para LCI</a>.
       </p>
       <p class="mt-2">
+        A partir de 1º/01/2027, os rendimentos de LCI/LCA emitidos e integralizados a partir dessa data
+        pagam 5% de IR na fonte. Títulos emitidos e integralizados até 31/12/2026 seguem isentos.
+      </p>
+      <p class="mt-2">
         Para LCI/LCA, não validamos vencimento, liquidez nem condições de resgate. O
         prazo mínimo atual para títulos não indexados a índice de preços é de seis
         meses, conforme a
@@ -66,6 +70,10 @@
           rel="noopener noreferrer"
           class="font-medium text-emerald-700 underline hover:text-emerald-800 dark:text-emerald-300 dark:hover:text-emerald-200"
         >Resolução CMN nº 5.215</a>.
+      </p>
+      <p class="mt-2">
+        IOF: a LCA tem alíquota zero; a LCI segue a tabela geral, que zera no 30º dia.
+        A calculadora não simula resgate antecipado nem negociação no mercado secundário.
       </p>
     </aside>
   </div>
@@ -100,6 +108,7 @@ const simulation = computed(() => {
     poupancaIndex: investment.poupanca ?? 0,
     cdbPreIndex: investment.cdbPre,
     lcxPreIndex: investment.lcxPre,
+    lcxTaxExempt: investment.lcxTaxExempt,
   })
 })
 

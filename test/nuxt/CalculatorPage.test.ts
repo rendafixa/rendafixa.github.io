@@ -153,6 +153,22 @@ describe('Calculator Page — Smoke Tests', () => {
       expect(after).not.toBe(before)
       expect(after).not.toBe('')
     })
+
+    it('toggles the exemption for titles issued and settled by 2026', async () => {
+      const before = getTotalAmount(getResultCard(wrapper, 'LCI / LCA'))
+      const checkbox = wrapper.find('#lcx-tax-exempt')
+
+      expect(checkbox.exists()).toBe(true)
+      expect(checkbox.attributes('type')).toBe('checkbox')
+      expect((checkbox.element as HTMLInputElement).checked).toBe(false)
+
+      await checkbox.setValue(true)
+      await waitForReactivity(wrapper)
+
+      expect(store.lcxTaxExempt).toBe(true)
+      const after = getTotalAmount(getResultCard(wrapper, 'LCI / LCA'))
+      expect(after).not.toBe(before)
+    })
   })
 
   describe('Prefixado Rate Change', () => {

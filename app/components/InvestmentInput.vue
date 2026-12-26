@@ -67,6 +67,21 @@ const rateFields = computed<RateField[]>(() => [
           :loading="field.loading"
           @incomplete="store.setFieldIncomplete(field.id, $event)"
         />
+        <label
+          for="lcx-tax-exempt"
+          class="mb-6 flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"
+        >
+          <input
+            id="lcx-tax-exempt"
+            v-model="store.lcxTaxExempt"
+            type="checkbox"
+            class="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-900"
+          >
+          <span>
+            <span class="block font-medium text-slate-700 dark:text-slate-300">LCI/LCA emitido e integralizado até 31/12/2026</span>
+            <span class="block text-slate-500 dark:text-slate-400">Títulos até essa data seguem isentos de IR; os demais pagam 5%.</span>
+          </span>
+        </label>
       </form>
     </div>
   </div>

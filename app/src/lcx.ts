@@ -5,13 +5,16 @@ export function getLcxResult(
   di: number,
   yearlyIndex: number,
   periods: number,
-): { interestAmount: number } {
+  taxExempt = false,
+): { interestAmount: number, taxAmount: number, taxPercentage: number } {
   const interestAmount = finance.compoundInterest(
     amount,
     getIndexLcx(yearlyIndex, di),
     periods,
   )
-  return { interestAmount }
+  const taxPercentage = taxExempt ? 0 : 5
+  const taxAmount = interestAmount * (taxPercentage / 100)
+  return { interestAmount, taxAmount, taxPercentage }
 }
 
 function getIndexLcx(yearlyInterest: number, di: number): number {

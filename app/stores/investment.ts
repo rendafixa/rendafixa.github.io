@@ -12,6 +12,7 @@ export const useInvestmentStore = defineStore('investment', () => {
   const lcx = ref(100)
   const cdbPre = ref<number | null>(14)
   const lcxPre = ref<number | null>(14)
+  const lcxTaxExempt = ref(false)
   const poupanca = ref<number | null>(null)
   const selic = ref<number | null>(null)
   const incompleteFields = ref<string[]>([])
@@ -47,6 +48,7 @@ export const useInvestmentStore = defineStore('investment', () => {
     lcx.value = 100
     cdbPre.value = 14
     lcxPre.value = 14
+    lcxTaxExempt.value = false
     poupanca.value = null
     selic.value = null
     incompleteFields.value = []
@@ -61,6 +63,7 @@ export const useInvestmentStore = defineStore('investment', () => {
     lcx,
     cdbPre,
     lcxPre,
+    lcxTaxExempt,
     poupanca,
     selic,
     incompleteFields,

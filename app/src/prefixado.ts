@@ -13,6 +13,7 @@ export function getPrefixadoLcxResult(
   amount: number,
   yearlyRate: number,
   days: number,
-): { interestAmount: number } {
-  return getLcxResult(amount, 100, yearlyRate, days)
+  taxExempt = false,
+): { interestAmount: number, taxAmount: number, taxPercentage: number } {
+  return getLcxResult(amount, 100, yearlyRate, days, taxExempt)
 }

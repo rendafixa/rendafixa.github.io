@@ -32,13 +32,24 @@ describe('getLcxResult function', () => {
     expect(result.interestAmount).toBeCloseTo(20.01, 2)
   })
 
-  it('returns only interestAmount (no tax/IOF for LCI/LCA)', () => {
-    const result = getLcxResult(1000, 1.0003105377556554, 13.75, 365)
+  it('applies 5% IR to LCI/LCA titles issued from 2027', () => {
+    const result = getLcxResult(1000, 100, 5, 365)
 
-    expect(result).toHaveProperty('interestAmount')
-    expect(result).not.toHaveProperty('taxAmount')
-    expect(result).not.toHaveProperty('iofAmount')
-    expect(result).not.toHaveProperty('taxPercentage')
+    expect(result).toEqual({
+      interestAmount: 50,
+      taxAmount: 2.5,
+      taxPercentage: 5,
+    })
+  })
+
+  it('keeps LCI/LCA titles issued and settled by 2026 exempt', () => {
+    const result = getLcxResult(1000, 100, 5, 365, true)
+
+    expect(result).toEqual({
+      interestAmount: 50,
+      taxAmount: 0,
+      taxPercentage: 0,
+    })
   })
 
   it('works with realistic DI index from BCB', () => {

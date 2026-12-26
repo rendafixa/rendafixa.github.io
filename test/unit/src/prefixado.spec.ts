@@ -37,17 +37,23 @@ describe('getPrefixadoCdbResult', () => {
 })
 
 describe('getPrefixadoLcxResult', () => {
-  it('returns the golden tax-exempt result for one year', () => {
+  it('returns the golden result for a new title issued from 2027', () => {
     const result = getPrefixadoLcxResult(5000, 13.5, 365)
 
-    expect(result).toEqual({ interestAmount: 675 })
+    expect(result).toEqual({
+      interestAmount: 675,
+      taxAmount: 33.75,
+      taxPercentage: 5,
+    })
   })
 
-  it('returns only gross interest', () => {
-    const result = getPrefixadoLcxResult(1000, 14, 365)
+  it('keeps a title issued and settled by 2026 tax-exempt', () => {
+    const result = getPrefixadoLcxResult(5000, 13.5, 365, true)
 
-    expect(result).not.toHaveProperty('taxAmount')
-    expect(result).not.toHaveProperty('iofAmount')
-    expect(result).not.toHaveProperty('taxPercentage')
+    expect(result).toEqual({
+      interestAmount: 675,
+      taxAmount: 0,
+      taxPercentage: 0,
+    })
   })
 })

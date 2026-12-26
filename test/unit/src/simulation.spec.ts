@@ -127,6 +127,23 @@ describe('getSimulation - product snapshots', () => {
     expect(productAt(last, 'poupanca')).not.toHaveProperty('iofAmount')
     expect(productAt(last, 'lcx')).toMatchObject({
       interestAmount: lcx.interestAmount,
+      taxAmount: lcx.taxAmount,
+      taxPercentage: 5,
+      netProfit: lcx.interestAmount - lcx.taxAmount,
+    })
+    expect(productAt(last, 'lcx')!.netAmount)
+      .toBeCloseTo(baseInput.amount + lcx.interestAmount - lcx.taxAmount, 10)
+  })
+
+  it('keeps LCI/LCA issued and settled by 2026 tax-exempt', () => {
+    const simulation = getSimulation({ ...baseInput, lcxTaxExempt: true })
+    const last = lastDay(simulation)
+    const lcx = getLcxResult(baseInput.amount, baseInput.di, baseInput.lcxIndex, baseInput.period, true)
+
+    expect(productAt(last, 'lcx')).toMatchObject({
+      interestAmount: lcx.interestAmount,
+      taxAmount: 0,
+      taxPercentage: 0,
       netProfit: lcx.interestAmount,
       netAmount: baseInput.amount + lcx.interestAmount,
     })
@@ -248,6 +265,15 @@ describe('getSimulation - prefixado series', () => {
 
     expect(productAt(last, 'cdbPre')!.netAmount)
       .toBe(baseInput.amount + cdbPre.interestAmount - cdbPre.iofAmount - cdbPre.taxAmount)
+    expect(productAt(last, 'lcxPre')!.netAmount)
+      .toBeCloseTo(baseInput.amount + lcxPre.interestAmount - lcxPre.taxAmount, 10)
+  })
+
+  it('keeps prefixado LCI/LCA issued and settled by 2026 tax-exempt', () => {
+    const simulation = getSimulation({ ...baseInput, lcxPreIndex: 14, lcxTaxExempt: true })
+    const last = lastDay(simulation)
+    const lcxPre = getPrefixadoLcxResult(baseInput.amount, 14, baseInput.period, true)
+
     expect(productAt(last, 'lcxPre')!.netAmount).toBe(baseInput.amount + lcxPre.interestAmount)
   })
 
