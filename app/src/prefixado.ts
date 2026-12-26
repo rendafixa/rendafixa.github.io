@@ -1,5 +1,5 @@
 import { getCDBResult } from './cdb'
-import { getLcxResult } from './lcx'
+import { getLcxResult, type LcxOptions, type LcxResult } from './lcx'
 
 export function getPrefixadoCdbResult(
   amount: number,
@@ -13,7 +13,7 @@ export function getPrefixadoLcxResult(
   amount: number,
   yearlyRate: number,
   days: number,
-  taxExempt = false,
-): { interestAmount: number, taxAmount: number, taxPercentage: number } {
-  return getLcxResult(amount, 100, yearlyRate, days, taxExempt)
+  options: LcxOptions = {},
+): LcxResult {
+  return getLcxResult(amount, 100, yearlyRate, days, options)
 }

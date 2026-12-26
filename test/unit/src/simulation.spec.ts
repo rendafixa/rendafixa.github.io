@@ -138,7 +138,7 @@ describe('getSimulation - product snapshots', () => {
   it('keeps LCI/LCA issued and settled by 2026 tax-exempt', () => {
     const simulation = getSimulation({ ...baseInput, lcxTaxExempt: true })
     const last = lastDay(simulation)
-    const lcx = getLcxResult(baseInput.amount, baseInput.di, baseInput.lcxIndex, baseInput.period, true)
+    const lcx = getLcxResult(baseInput.amount, baseInput.di, baseInput.lcxIndex, baseInput.period, { taxExempt: true })
 
     expect(productAt(last, 'lcx')).toMatchObject({
       interestAmount: lcx.interestAmount,
@@ -244,6 +244,16 @@ describe('getSimulation - early redemption tax semantics', () => {
       2,
     )
   })
+
+  it('applies IOF to LCI before 30 days but not to LCA', () => {
+    const lci = productAt(lastDay(getSimulation({ ...baseInput, period: 15 })), 'lcx')!
+    const lca = productAt(lastDay(getSimulation({ ...baseInput, period: 15, lcxIsLca: true })), 'lcx')!
+
+    expect(lci.iofAmount).toBeGreaterThan(0)
+    expect(lca.iofAmount).toBe(0)
+    expect(lci.taxAmount).toBeLessThan(lca.taxAmount)
+    expect(lca.netAmount).toBeGreaterThan(lci.netAmount)
+  })
 })
 
 describe('getSimulation - prefixado series', () => {
@@ -272,8 +282,7 @@ describe('getSimulation - prefixado series', () => {
   it('keeps prefixado LCI/LCA issued and settled by 2026 tax-exempt', () => {
     const simulation = getSimulation({ ...baseInput, lcxPreIndex: 14, lcxTaxExempt: true })
     const last = lastDay(simulation)
-    const lcxPre = getPrefixadoLcxResult(baseInput.amount, 14, baseInput.period, true)
-
+    const lcxPre = getPrefixadoLcxResult(baseInput.amount, 14, baseInput.period, { taxExempt: true })
     expect(productAt(last, 'lcxPre')!.netAmount).toBe(baseInput.amount + lcxPre.interestAmount)
   })
 

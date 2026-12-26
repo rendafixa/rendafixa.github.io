@@ -79,7 +79,22 @@ const rateFields = computed<RateField[]>(() => [
           >
           <span>
             <span class="block font-medium text-slate-700 dark:text-slate-300">LCI/LCA emitido e integralizado até 31/12/2026</span>
-            <span class="block text-slate-500 dark:text-slate-400">Títulos até essa data seguem isentos de IR; os demais pagam 5%.</span>
+            <span class="block text-slate-500 dark:text-slate-400">Somente títulos emitidos e integralizados até essa data seguem isentos; os demais pagam 5%.</span>
+          </span>
+        </label>
+        <label
+          for="lcx-is-lca"
+          class="mb-6 flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"
+        >
+          <input
+            id="lcx-is-lca"
+            v-model="store.lcxIsLca"
+            type="checkbox"
+            class="mt-1 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 dark:border-slate-700 dark:bg-slate-900"
+          >
+          <span>
+            <span class="block font-medium text-slate-700 dark:text-slate-300">LCA (IOF zero)</span>
+            <span class="block text-slate-500 dark:text-slate-400">Desmarcado: LCI, com IOF regressivo nos primeiros 30 dias.</span>
           </span>
         </label>
       </form>

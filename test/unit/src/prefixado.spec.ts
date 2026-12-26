@@ -42,18 +42,28 @@ describe('getPrefixadoLcxResult', () => {
 
     expect(result).toEqual({
       interestAmount: 675,
+      iofAmount: 0,
       taxAmount: 33.75,
       taxPercentage: 5,
     })
   })
 
   it('keeps a title issued and settled by 2026 tax-exempt', () => {
-    const result = getPrefixadoLcxResult(5000, 13.5, 365, true)
+    const result = getPrefixadoLcxResult(5000, 13.5, 365, { taxExempt: true })
 
     expect(result).toEqual({
       interestAmount: 675,
+      iofAmount: 0,
       taxAmount: 0,
       taxPercentage: 0,
     })
+  })
+
+  it('forwards IOF rules for short holdings', () => {
+    const lci = getPrefixadoLcxResult(1000, 5, 15)
+    const lca = getPrefixadoLcxResult(1000, 5, 15, { iofExempt: true })
+
+    expect(lci.iofAmount).toBeCloseTo(1.005, 10)
+    expect(lca.iofAmount).toBe(0)
   })
 })
