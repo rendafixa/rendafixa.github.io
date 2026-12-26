@@ -34,7 +34,8 @@
 
 <script setup lang='ts'>
 import { computed } from 'vue'
-import { PeriodTypes, useInvestmentStore } from '~/stores/investment'
+import { PeriodTypes } from '~/src/period'
+import { useInvestmentStore } from '~/stores/investment'
 
 const store = useInvestmentStore()
 

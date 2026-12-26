@@ -1,5 +1,5 @@
 import type { ChartDataset, ChartOptions } from 'chart.js'
-import type { ProgressionPoint } from '../src/progression'
+import { productLabels, type ProductKey, type SimulationDay } from '../src/simulation'
 
 export interface ChartColors {
   poupanca: string
@@ -14,17 +14,7 @@ export interface ChartColors {
   tooltipText: string
 }
 
-type SeriesKey = 'poupanca' | 'cdb' | 'cdbPre' | 'lcx' | 'lcxPre'
-
-export const seriesLabels: Record<SeriesKey, string> = {
-  poupanca: 'Poupança',
-  cdb: 'CDB / RDB',
-  cdbPre: 'CDB / RDB prefixado',
-  lcx: 'LCI / LCA',
-  lcxPre: 'LCI / LCA prefixado',
-}
-
-const SERIES_ORDER: SeriesKey[] = ['poupanca', 'cdb', 'cdbPre', 'lcx', 'lcxPre']
+export const seriesLabels: Record<ProductKey, string> = productLabels
 
 const currencyFormatter = new Intl.NumberFormat('pt-BR', {
   style: 'currency',
@@ -42,21 +32,24 @@ export interface ProgressionDataPoint {
 }
 
 export function buildProgressionDatasets(
-  points: ProgressionPoint[],
+  days: SimulationDay[],
   colors: ChartColors,
 ): ChartDataset<'line', ProgressionDataPoint[]>[] {
-  return SERIES_ORDER
-    .filter(key => points.some(point => point[key] !== undefined))
-    .map(key => ({
-      label: seriesLabels[key],
-      data: points.map(point => ({ x: point.day, y: point[key] ?? 0 })),
-      borderColor: colors[key],
-      fill: false,
-      tension: 0.25,
-      pointRadius: 0,
-      pointHitRadius: 12,
-      borderWidth: 2,
-    }))
+  const products = days[0]?.products ?? []
+
+  return products.map(product => ({
+    label: seriesLabels[product.key],
+    data: days.map(day => ({
+      x: day.day,
+      y: day.products.find(entry => entry.key === product.key)?.netAmount ?? 0,
+    })),
+    borderColor: colors[product.key],
+    fill: false,
+    tension: 0.25,
+    pointRadius: 0,
+    pointHitRadius: 12,
+    borderWidth: 2,
+  }))
 }
 
 export function buildProgressionOptions(colors: ChartColors, maxDay: number): ChartOptions<'line'> {

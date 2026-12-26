@@ -43,9 +43,7 @@
 
     <InvestmentResult
       name="Poupança (exemplo 6 meses)"
-      :amount="10000"
-      :interest-amount="poupancaExample.interestAmount"
-      :loading="!investment.poupanca"
+      :result="poupancaExample"
       class="mb-6"
     />
 
@@ -106,7 +104,7 @@
 <script setup lang="ts">
 import InvestmentResult from '~/components/InvestmentResult.vue'
 import { computed, onMounted } from 'vue'
-import { getPoupancaResult } from '~/src/poupanca'
+import { getPoupancaProduct } from '~/src/simulation'
 import { useInvestmentStore } from '~/stores/investment'
 
 useSeoMeta({
@@ -163,6 +161,6 @@ onMounted(() => {
 })
 
 const poupancaExample = computed(() => {
-  return getPoupancaResult(10000, investment.poupanca ?? 0, 180)
+  return getPoupancaProduct(10000, investment.poupanca ?? 0, 180)
 })
 </script>

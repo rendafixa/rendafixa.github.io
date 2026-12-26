@@ -1,7 +1,8 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 import { createPinia, setActivePinia } from 'pinia'
 import indicadores from '~/assets/indicadores.json'
-import { PeriodTypes, useInvestmentStore } from '~/stores/investment'
+import { PeriodTypes } from '~/src/period'
+import { useInvestmentStore } from '~/stores/investment'
 
 describe('Investment Store', () => {
   let store: ReturnType<typeof useInvestmentStore>
