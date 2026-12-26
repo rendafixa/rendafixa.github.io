@@ -110,6 +110,7 @@ import { getLcxResult } from '~/src/lcx'
 import { getPoupancaResult } from '~/src/poupanca'
 import { getPrefixadoCdbResult, getPrefixadoLcxResult } from '~/src/prefixado'
 import { getNetProgression } from '~/src/progression'
+import { isPositiveNumber } from '~/src/number'
 import { PeriodTypes, useInvestmentStore } from '~/stores/investment'
 
 const investment = useInvestmentStore()
@@ -125,8 +126,8 @@ const hasIncompleteInput = computed(() => investment.incompleteFields.length > 0
 const progression = computed(() => {
   if (
     hasIncompleteInput.value
-    || !isPositiveFinite(investment.poupanca)
-    || !isPositiveFinite(investment.di)
+    || !isPositiveNumber(investment.poupanca)
+    || !isPositiveNumber(investment.di)
   ) {
     return []
   }
@@ -170,7 +171,7 @@ const resultPoupanca = computed(() => {
 })
 
 const resultCdbPre = computed(() => {
-  if (!isPositiveFinite(investment.cdbPre)) {
+  if (!isPositiveNumber(investment.cdbPre)) {
     return null
   }
 
@@ -182,7 +183,7 @@ const resultCdbPre = computed(() => {
 })
 
 const resultLcxPre = computed(() => {
-  if (!isPositiveFinite(investment.lcxPre)) {
+  if (!isPositiveNumber(investment.lcxPre)) {
     return null
   }
 
@@ -195,9 +196,5 @@ const resultLcxPre = computed(() => {
 
 function getDurationInDays() {
   return Math.floor(investment.period * periodMultiplier[investment.periodType])
-}
-
-function isPositiveFinite(value: number | null): value is number {
-  return value !== null && Number.isFinite(value) && value > 0
 }
 </script>
