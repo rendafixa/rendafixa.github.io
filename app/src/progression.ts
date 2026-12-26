@@ -2,7 +2,7 @@ import { getCDBResult } from './cdb'
 import { getLcxResult } from './lcx'
 import { getPoupancaResult } from './poupanca'
 import { getPrefixadoCdbResult, getPrefixadoLcxResult } from './prefixado'
-import { isPositiveRate } from './rate'
+import { isPositiveNumber } from './number'
 
 export interface ProgressionInput {
   amount: number
@@ -67,14 +67,14 @@ function buildPoint(input: ProgressionInput, day: number): ProgressionPoint {
     lcx: input.amount + getLcxResult(input.amount, input.di, input.lcxIndex, day).interestAmount,
   }
 
-  if (isPositiveRate(input.cdbPreIndex)) {
+  if (isPositiveNumber(input.cdbPreIndex)) {
     point.cdbPre = netValue(
       input.amount,
       getPrefixadoCdbResult(input.amount, input.cdbPreIndex, day),
     )
   }
 
-  if (isPositiveRate(input.lcxPreIndex)) {
+  if (isPositiveNumber(input.lcxPreIndex)) {
     point.lcxPre = input.amount
       + getPrefixadoLcxResult(input.amount, input.lcxPreIndex, day).interestAmount
   }

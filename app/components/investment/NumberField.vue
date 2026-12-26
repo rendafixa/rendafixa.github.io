@@ -57,7 +57,7 @@
 </template>
 
 <script setup lang='ts'>
-import { isPositiveRate, parseRate } from '~/src/rate'
+import { isPositiveNumber, parseNumber } from '~/src/number'
 
 const model = defineModel<number | null>()
 const emit = defineEmits<{
@@ -88,7 +88,7 @@ const emptyInput = ref(false)
 const rejectedInput = ref(false)
 
 watch(() => props.modelValue, (value) => {
-  const parsed = parseRate(draft.value)
+  const parsed = parseNumber(draft.value)
   if (parsed !== value || emptyInput.value || rejectedInput.value) {
     draft.value = value == null ? '' : String(value)
   }
@@ -100,7 +100,7 @@ watch([emptyInput, rejectedInput], ([empty, rejected]) => {
   emit('incomplete', empty || rejected)
 }, { immediate: true })
 
-const isValid = computed(() => !emptyInput.value && !rejectedInput.value && isPositiveRate(props.modelValue))
+const isValid = computed(() => !emptyInput.value && !rejectedInput.value && isPositiveNumber(props.modelValue))
 const showError = computed(() => {
   return !props.loading
     && !isValid.value
@@ -124,7 +124,7 @@ const errorMessage = computed(() => {
 
 function onInput(event: Event) {
   const raw = (event.target as HTMLInputElement).value
-  const value = parseRate(raw)
+  const value = parseNumber(raw)
   draft.value = raw
 
   if (value === null && !props.nullable) {
@@ -133,7 +133,7 @@ function onInput(event: Event) {
     return
   }
   emptyInput.value = false
-  if (props.rejectInvalid && !isPositiveRate(value)) {
+  if (props.rejectInvalid && !isPositiveNumber(value)) {
     rejectedInput.value = true
     return
   }

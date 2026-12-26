@@ -110,7 +110,7 @@ import { getLcxResult } from '~/src/lcx'
 import { getPoupancaResult } from '~/src/poupanca'
 import { getPrefixadoCdbResult, getPrefixadoLcxResult } from '~/src/prefixado'
 import { getNetProgression } from '~/src/progression'
-import { isPositiveRate } from '~/src/rate'
+import { isPositiveNumber } from '~/src/number'
 import { PeriodTypes, useInvestmentStore } from '~/stores/investment'
 
 const investment = useInvestmentStore()
@@ -126,8 +126,8 @@ const hasIncompleteInput = computed(() => investment.incompleteFields.length > 0
 const progression = computed(() => {
   if (
     hasIncompleteInput.value
-    || !isPositiveRate(investment.poupanca)
-    || !isPositiveRate(investment.di)
+    || !isPositiveNumber(investment.poupanca)
+    || !isPositiveNumber(investment.di)
   ) {
     return []
   }
@@ -171,7 +171,7 @@ const resultPoupanca = computed(() => {
 })
 
 const resultCdbPre = computed(() => {
-  if (!isPositiveRate(investment.cdbPre)) {
+  if (!isPositiveNumber(investment.cdbPre)) {
     return null
   }
 
@@ -183,7 +183,7 @@ const resultCdbPre = computed(() => {
 })
 
 const resultLcxPre = computed(() => {
-  if (!isPositiveRate(investment.lcxPre)) {
+  if (!isPositiveNumber(investment.lcxPre)) {
     return null
   }
 
