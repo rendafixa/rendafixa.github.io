@@ -38,7 +38,7 @@
   },
   "dependencies": {
     "@nuxtjs/seo": "^6.2.1",
-    "@pinia/nuxt": "^1.0.3",
+    "@pinia/nuxt": "^1.0.4",
     "@tailwindcss/vite": "^4.3.5",
     "@vue/devtools-api": "^8.2.1",
     "axios": "^1.22.0",
