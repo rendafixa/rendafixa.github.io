@@ -99,7 +99,7 @@ describe('Calculator Page — Smoke Tests', () => {
     it('updates CDB result when DI rate changes', async () => {
       const before = getTotalAmount(getResultCard(wrapper, 'CDB / RDB'))
 
-      store.setDi(10)
+      store.di = 10
       await waitForReactivity(wrapper)
 
       const after = getTotalAmount(getResultCard(wrapper, 'CDB / RDB'))

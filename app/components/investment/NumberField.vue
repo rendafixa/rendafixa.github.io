@@ -32,8 +32,6 @@
         type="number"
         :min="min"
         :step="step"
-        :disabled="loading"
-        :aria-busy="loading"
         :aria-invalid="!isValid"
         :aria-describedby="showError ? errorId : null"
         class="block w-full pl-10 py-2 border-b-2 border-slate-300 dark:border-slate-700 dark:bg-transparent text-slate-950 dark:text-slate-50 focus:border-emerald-600 dark:focus:border-emerald-400 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-emerald-500/20 dark:focus-visible:ring-emerald-400/30 transition-colors"
@@ -77,14 +75,25 @@ const props = withDefaults(defineProps<{
   step: undefined,
 })
 
-const isValid = computed(() => isPositive(props.modelValue))
+// A cleared required field keeps its old model value; track emptiness here so
+// the input can still show the required error without emitting null (which
+// would re-trigger the DI loading skeleton).
+const emptyInput = ref(false)
+
+watch(() => props.modelValue, () => {
+  emptyInput.value = false
+})
+
+const isValid = computed(() => !emptyInput.value && isPositive(props.modelValue))
 const showError = computed(() => {
-  return !props.loading && !isValid.value && (props.nullable || props.modelValue !== null)
+  return !props.loading
+    && !isValid.value
+    && (props.nullable || props.modelValue !== null || emptyInput.value)
 })
 const errorId = computed(() => `${props.id.replace(/-input$/, '')}-error`)
 
 const errorMessage = computed(() => {
-  const empty = props.modelValue === null || props.modelValue === undefined
+  const empty = emptyInput.value || props.modelValue === null || props.modelValue === undefined
   if (empty || (!props.nullable && !props.modelValue)) {
     return 'Obrigatório'
   }
@@ -100,8 +109,10 @@ function onInput(event: Event) {
   const value = parsed !== null && Number.isFinite(parsed) ? parsed : null
 
   if (value === null && !props.nullable) {
+    emptyInput.value = true
     return
   }
+  emptyInput.value = false
   if (props.rejectInvalid && !isPositive(value)) {
     return
   }

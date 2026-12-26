@@ -84,12 +84,14 @@ describe('NumberField — validation', () => {
     expect(wrapper.find('#cdb-pre-error').text()).toBe('Deve ser um número positivo')
   })
 
-  it('does not emit null when a required field is cleared', async () => {
+  it('shows the required error when a required field is cleared without emitting null', async () => {
     const wrapper = await mountSuspended(NumberField, { props: baseProps })
 
     await wrapper.find('#amount-input').setValue('')
 
     expect(wrapper.emitted('update:modelValue')).toBeUndefined()
+    expect(wrapper.find('#amount-error').text()).toBe('Obrigatório')
+    expect(wrapper.find('#amount-input').classes()).toContain('border-rose-600')
   })
 
   it('hides the error for an uninitialised required field', async () => {
