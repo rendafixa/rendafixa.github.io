@@ -161,10 +161,4 @@ export default defineNuxtConfig({
       secret: false,
     },
   },
-
-  // nuxt-seo-utils' HTML minifier strips spaces before ':' in inline CSS,
-  // turning ".prose :where(p)" into ".prose:where(p)" and breaking typography.
-  seo: {
-    minify: false,
-  },
 })
