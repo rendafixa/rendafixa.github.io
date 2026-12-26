@@ -2,6 +2,7 @@ import { getCDBResult } from './cdb'
 import { getLcxResult } from './lcx'
 import { getPoupancaResult } from './poupanca'
 import { getPrefixadoCdbResult, getPrefixadoLcxResult } from './prefixado'
+import { isPositiveRate } from './rate'
 
 export interface ProgressionInput {
   amount: number
@@ -89,8 +90,4 @@ interface TaxedResult {
 
 function netValue(amount: number, result: TaxedResult): number {
   return amount + result.interestAmount - result.iofAmount - result.taxAmount
-}
-
-function isPositiveRate(rate: number | null | undefined): rate is number {
-  return typeof rate === 'number' && Number.isFinite(rate) && rate > 0
 }
