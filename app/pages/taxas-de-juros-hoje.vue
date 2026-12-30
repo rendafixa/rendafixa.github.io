@@ -27,7 +27,7 @@
           {{ entry.title }}
         </h2>
         <p class="mt-2 text-4xl font-bold tabular-nums text-emerald-700 dark:text-emerald-400">
-          {{ formatValue(entry.value) }}
+          {{ formatRate(entry.value) }}
           <span class="text-base font-medium text-slate-500 dark:text-slate-400">{{ entry.unitDisplay }}</span>
         </p>
         <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 flex-1">
@@ -40,7 +40,7 @@
           class="mt-4 text-xs text-slate-500 dark:text-slate-400 underline hover:text-emerald-700 dark:hover:text-emerald-400"
         >Fonte: {{ entry.sourceLabel }}</a>
         <p
-          v-if="entry.updatedAt !== latestUpdatedAt"
+          v-if="entry.updatedAt !== latestUpdate"
           class="mt-1 text-xs text-slate-500 dark:text-slate-400"
         >
           Atualizado em {{ formatUpdatedAt(entry.updatedAt) }}
@@ -61,45 +61,32 @@
 </template>
 
 <script setup lang="ts">
-import indicadores from '~/assets/indicadores.json'
+import { formatRate, formatUpdatedAt, indicators, latestUpdatedAt } from '~/src/indicators'
 
-const entries = [
-  {
-    key: 'poupanca',
-    ...indicadores.poupanca,
-    sourceLabel: 'BCB – Remuneração dos Depósitos de Poupança',
-    sourceHref: 'https://www.bcb.gov.br/estatisticas/remuneradepositospoupanca',
+const sources = {
+  poupanca: {
+    label: 'BCB – Remuneração dos Depósitos de Poupança',
+    href: 'https://www.bcb.gov.br/estatisticas/remuneradepositospoupanca',
   },
-  {
-    key: 'selic',
-    ...indicadores.selic,
-    sourceLabel: 'BCB – Taxa Selic',
-    sourceHref: 'https://www.bcb.gov.br/controleinflacao/taxaselic',
+  selic: {
+    label: 'BCB – Taxa Selic',
+    href: 'https://www.bcb.gov.br/controleinflacao/taxaselic',
   },
-  {
-    key: 'cdi',
-    ...indicadores.cdi,
-    sourceLabel: 'BCB – Taxas de juros (DI/CDI)',
-    sourceHref: 'https://www.bcb.gov.br/estatisticas/txjuros',
+  cdi: {
+    label: 'BCB – Taxas de juros (DI/CDI)',
+    href: 'https://www.bcb.gov.br/estatisticas/txjuros',
   },
-]
-
-const updatedDates = entries.map(entry => entry.updatedAt).sort()
-const latestUpdatedAt = updatedDates.at(-1) ?? ''
-const isPartialUpdate = updatedDates.some(date => date !== latestUpdatedAt)
-const latestUpdatedAtLabel = formatUpdatedAt(latestUpdatedAt)
-
-function formatUpdatedAt(isoDate: string) {
-  return new Date(isoDate).toLocaleString('pt-BR', {
-    dateStyle: 'short',
-    timeStyle: 'short',
-    timeZone: 'America/Sao_Paulo',
-  })
 }
 
-function formatValue(value: number) {
-  return value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-}
+const entries = indicators.map(entry => ({
+  ...entry,
+  sourceLabel: sources[entry.key].label,
+  sourceHref: sources[entry.key].href,
+}))
+
+const latestUpdate = latestUpdatedAt(entries)
+const isPartialUpdate = entries.some(entry => entry.updatedAt !== latestUpdate)
+const latestUpdatedAtLabel = formatUpdatedAt(latestUpdate)
 
 useSeoMeta({
   title: 'Taxas de Juros Hoje: Selic, CDI e Poupança',

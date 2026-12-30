@@ -41,4 +41,8 @@ describe('Taxas de Juros Hoje page', () => {
   it('shows when the indexes were last updated', () => {
     expect(wrapper.text()).toMatch(/Atualizado em \d{2}\/\d{2}\/\d{4}/)
   })
+
+  it('does not repeat the update label on each card when all indexes share the same timestamp', () => {
+    expect(wrapper.text().match(/Atualizado em/g) ?? []).toHaveLength(1)
+  })
 })
