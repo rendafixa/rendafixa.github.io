@@ -1,5 +1,5 @@
 <script lang='ts'>
-import { computed, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { Line } from 'vue-chartjs'
 import {
   CategoryScale,
@@ -64,10 +64,9 @@ ChartJS.register(
 </template>
 
 <script setup lang='ts'>
-const props = defineProps<{
-  points: SimulationDay[]
-}>()
+const CHART_UPDATE_DEBOUNCE_MS = 150
 
+const { progression } = useSimulation()
 const { isDark } = useTheme()
 
 // Chart.js needs a real 2D canvas context; in DOM-less environments (tests)
@@ -78,7 +77,19 @@ onMounted(() => {
   canRenderChart.value = document.createElement('canvas').getContext('2d') !== null
 })
 
-const hasData = computed(() => canRenderChart.value && props.points.length > 0)
+// Redrawing the canvas on every keystroke is the slowest part of typing; wait
+// for the input to settle so the cards stay instant but the chart doesn't lag.
+const chartPoints = shallowRef<SimulationDay[]>(progression.value)
+let updateTimer: ReturnType<typeof setTimeout> | undefined
+watch(progression, (points) => {
+  clearTimeout(updateTimer)
+  updateTimer = setTimeout(() => {
+    chartPoints.value = points
+  }, CHART_UPDATE_DEBOUNCE_MS)
+})
+onBeforeUnmount(() => clearTimeout(updateTimer))
+
+const hasData = computed(() => canRenderChart.value && chartPoints.value.length > 0)
 
 const palette = computed<ChartColors>(() => {
   const suffix = isDark.value ? '400' : '500'
@@ -98,11 +109,11 @@ const palette = computed<ChartColors>(() => {
 })
 
 const chartData = computed(() => ({
-  datasets: buildProgressionDatasets(props.points, palette.value),
+  datasets: buildProgressionDatasets(chartPoints.value, palette.value),
 }))
 
 const chartOptions = computed(() =>
-  buildProgressionOptions(palette.value, props.points.at(-1)?.day ?? 0))
+  buildProgressionOptions(palette.value, chartPoints.value.at(-1)?.day ?? 0))
 
 function cssVar(name: string, fallback: string): string {
   if (typeof document === 'undefined') {
