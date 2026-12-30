@@ -19,6 +19,7 @@ beforeEach(() => {
 })
 
 afterEach(() => {
+  vi.useRealTimers()
   vi.restoreAllMocks()
 })
 
@@ -171,7 +172,7 @@ describe('updateIndicadores', () => {
   let tmpFile: string
 
   const baseIndicadores = {
-    poupanca: { title: 'Poupanca', value: 0.5 },
+    poupanca: { title: 'Poupanca', value: 0.5, updatedAt: '2026-01-01T00:00:00.000Z' },
     selic: { title: 'SELIC', value: 10 },
     cdi: { title: 'CDI', value: 10 },
   }
@@ -186,8 +187,8 @@ describe('updateIndicadores', () => {
     fs.rmSync(tmpDir, { recursive: true, force: true })
   })
 
-  it('updates all values when all APIs succeed', async () => {
-    vi.spyOn(apiClient, 'get').mockImplementation((url: string) => {
+  function mockSuccessfulApis() {
+    return vi.spyOn(apiClient, 'get').mockImplementation((url: string) => {
       if (url === URLS.poupanca) {
         return Promise.resolve({ data: [{ valor: '0.6737' }] })
       }
@@ -199,6 +200,10 @@ describe('updateIndicadores', () => {
       }
       return Promise.reject(new Error(`Unexpected URL: ${url}`))
     })
+  }
+
+  it('updates all values when all APIs succeed', async () => {
+    mockSuccessfulApis()
 
     await updateIndicadores(tmpFile)
 
@@ -208,7 +213,23 @@ describe('updateIndicadores', () => {
     expect(result.cdi.value).toBe(14.4)
   })
 
-  it('updates partial values when some APIs fail', async () => {
+  it('records updatedAt per indicator when values are updated', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-05-15T12:00:00.000Z'))
+    mockSuccessfulApis()
+
+    await updateIndicadores(tmpFile)
+
+    const result = JSON.parse(fs.readFileSync(tmpFile, 'utf-8'))
+    expect(result.poupanca.updatedAt).toBe('2026-05-15T12:00:00.000Z')
+    expect(result.selic.updatedAt).toBe('2026-05-15T12:00:00.000Z')
+    expect(result.cdi.updatedAt).toBe('2026-05-15T12:00:00.000Z')
+    expect(result.updatedAt).toBeUndefined()
+  })
+
+  it('updates partial values when some APIs fail, keeping the stale indicator timestamp', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-05-15T12:00:00.000Z'))
     const serverError = new Error('Bad Gateway')
     Object.assign(serverError, { response: { status: 502 } })
     vi.spyOn(apiClient, 'get').mockImplementation((url: string) => {
@@ -228,8 +249,11 @@ describe('updateIndicadores', () => {
 
     const result = JSON.parse(fs.readFileSync(tmpFile, 'utf-8'))
     expect(result.poupanca.value).toBe(0.5) // unchanged
+    expect(result.poupanca.updatedAt).toBe('2026-01-01T00:00:00.000Z')
     expect(result.selic.value).toBe(14.5)
+    expect(result.selic.updatedAt).toBe('2026-05-15T12:00:00.000Z')
     expect(result.cdi.value).toBe(14.4)
+    expect(result.cdi.updatedAt).toBe('2026-05-15T12:00:00.000Z')
   })
 
   it('throws when all APIs fail', async () => {

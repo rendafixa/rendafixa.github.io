@@ -69,6 +69,7 @@ export function runChecks(distDir) {
     { path: 'index.html', title: HOME_TITLE, schema: 'SoftwareApplication', h1: HOME_TITLE },
     { path: 'como-calcular-imposto-de-renda/index.html', title: 'Como Calcular Imposto de Renda sobre Investimentos | Calculadora de Renda Fixa', schema: 'FAQPage', h1: 'Como calcular o Imposto de Renda sobre investimentos' },
     { path: 'como-calcular-juros-da-poupanca/index.html', title: 'Como Calcular Juros da Poupança | Calculadora de Renda Fixa', schema: 'FAQPage', h1: 'Como calcular juros da Poupança' },
+    { path: 'taxas-de-juros-hoje/index.html', title: 'Taxas de Juros Hoje: Selic, CDI e Poupança | Calculadora de Renda Fixa', schema: 'BreadcrumbList', h1: 'Taxas de juros hoje' },
     { path: 'sobre/index.html', title: 'Sobre | Calculadora de Renda Fixa', schema: 'BreadcrumbList', h1: 'Sobre este projeto' },
   ]
 
@@ -127,7 +128,7 @@ export function runChecks(distDir) {
 
   const sitemap = readPage('sitemap.xml')
   if (sitemap) {
-    for (const loc of ['/', '/como-calcular-imposto-de-renda/', '/como-calcular-juros-da-poupanca/', '/sobre/']) {
+    for (const loc of ['/', '/como-calcular-imposto-de-renda/', '/como-calcular-juros-da-poupanca/', '/taxas-de-juros-hoje/', '/sobre/']) {
       check(`sitemap lists ${loc}`, sitemap.includes(`<loc>${SITE}${loc}</loc>`))
     }
   }

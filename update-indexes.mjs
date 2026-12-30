@@ -124,6 +124,7 @@ export async function updateIndicadores(targetPath) {
     fetchDi(),
   ])
 
+  const now = new Date().toISOString()
   let updated = 0
 
   if (poupancaValue == null) {
@@ -131,6 +132,7 @@ export async function updateIndicadores(targetPath) {
   }
   else {
     indicadores.poupanca.value = poupancaValue
+    indicadores.poupanca.updatedAt = now
     updated++
   }
 
@@ -139,6 +141,7 @@ export async function updateIndicadores(targetPath) {
   }
   else {
     indicadores.selic.value = selicValue
+    indicadores.selic.updatedAt = now
     updated++
   }
 
@@ -147,6 +150,7 @@ export async function updateIndicadores(targetPath) {
   }
   else {
     indicadores.cdi.value = cdiValue
+    indicadores.cdi.updatedAt = now
     updated++
   }
 

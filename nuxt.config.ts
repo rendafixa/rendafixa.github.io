@@ -119,6 +119,15 @@ export default defineNuxtConfig({
         },
       },
     },
+    '/taxas-de-juros-hoje': {
+      ogImage: {
+        component: 'Main',
+        props: {
+          title: 'Taxas de Juros Hoje: Selic, CDI e Poupança',
+          description: 'Selic, CDI e Poupança: valores mais recentes com as fontes oficiais do Banco Central.',
+        },
+      },
+    },
     '/sobre': {
       ogImage: {
         component: 'Main',
@@ -148,8 +157,11 @@ export default defineNuxtConfig({
     config: {
       stylistic: true, // can be an object or true for default stylistic rules
     },
-    // Optionally enable integration with the dev server checker
-    checker: true,
+    // Lint in dev. ESLint 10's eslint/use-at-your-own-risk no longer exports
+    // loadESLint/ESLint, which @nuxt/eslint's default eslintPath relies on.
+    checker: {
+      eslintPath: 'eslint',
+    },
   },
 
   // Fully static deploy (GitHub Pages): every og:image is prerendered at
