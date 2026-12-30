@@ -19,7 +19,10 @@
               Calculadora de Renda Fixa
             </p>
           </div>
-          <NavigationBar />
+          <div class="flex items-center">
+            <NavRates />
+            <NavigationBar />
+          </div>
         </div>
       </div>
     </header>
