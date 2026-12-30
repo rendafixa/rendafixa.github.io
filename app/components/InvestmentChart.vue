@@ -83,6 +83,10 @@ const chartPoints = shallowRef<SimulationDay[]>(progression.value)
 let updateTimer: ReturnType<typeof setTimeout> | undefined
 watch(progression, (points) => {
   clearTimeout(updateTimer)
+  if (chartPoints.value.length === 0) {
+    chartPoints.value = points
+    return
+  }
   updateTimer = setTimeout(() => {
     chartPoints.value = points
   }, CHART_UPDATE_DEBOUNCE_MS)

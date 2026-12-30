@@ -126,6 +126,21 @@ export function runChecks(distDir) {
     }
   }
 
+  // The chart chunk must stay out of the first-load module graph: keeping it
+  // lazy is what stops Chart.js from delaying mobile interactions.
+  if (existsSync(join(distDir, 'index.html'))) {
+    const homeHtml = readFileSync(join(distDir, 'index.html'), 'utf8')
+    const modulePreloads = [...homeHtml.matchAll(/<link\b[^>]*>/g)]
+      .filter(tag => tag[0].includes('rel="modulepreload"'))
+      .map(tag => tag[0].match(/href="([^"]+)"/)?.[1])
+      .filter(Boolean)
+    const preloadsChart = modulePreloads.some((href) => {
+      const file = join(distDir, href.replace(/^\//, ''))
+      return existsSync(file) && readFileSync(file, 'utf8').includes('Evolução do investimento')
+    })
+    check('index.html: chart chunk is not modulepreloaded', !preloadsChart, 'Chart.js chunk is eagerly downloaded on first load')
+  }
+
   const sitemap = readPage('sitemap.xml')
   if (sitemap) {
     for (const loc of ['/', '/como-calcular-imposto-de-renda/', '/como-calcular-juros-da-poupanca/', '/taxas-de-juros-hoje/', '/sobre/']) {

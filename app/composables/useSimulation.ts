@@ -3,9 +3,21 @@ import { getSimulation } from '~/src/simulation'
 import { barScaleMax, isPositiveNumber } from '~/src/number'
 import { useInvestmentStore } from '~/stores/investment'
 
+const cache = new WeakMap<object, ReturnType<typeof createSimulation>>()
+
 export function useSimulation() {
   const investment = useInvestmentStore()
+  let state = cache.get(investment)
 
+  if (!state) {
+    state = createSimulation(investment)
+    cache.set(investment, state)
+  }
+
+  return state
+}
+
+function createSimulation(investment: ReturnType<typeof useInvestmentStore>) {
   const hasIncompleteInput = computed(() => investment.incompleteFields.length > 0)
 
   const ready = computed(() => isPositiveNumber(investment.poupanca) && isPositiveNumber(investment.di))

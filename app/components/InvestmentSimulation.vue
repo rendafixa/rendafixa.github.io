@@ -19,10 +19,17 @@
       Corrija os campos destacados para atualizar a simulação.
     </p>
     <template v-else>
-      <LazyInvestmentChart
-        :hydrate-on-visible="{ rootMargin: '200px' }"
-        class="mb-4"
-      />
+      <NuxtErrorBoundary>
+        <LazyInvestmentChart
+          :hydrate-on-visible="{ rootMargin: '200px' }"
+          class="mb-4"
+        />
+        <template #error>
+          <p class="mb-4 rounded-xl border border-slate-200/80 bg-white p-6 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+            Não foi possível carregar o gráfico.
+          </p>
+        </template>
+      </NuxtErrorBoundary>
       <div
         v-if="products.length"
         class="mb-4 space-y-2"

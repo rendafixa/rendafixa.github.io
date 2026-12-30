@@ -52,4 +52,17 @@ describe('InvestmentChart', () => {
     await nextTick()
     expect(lastPlot()).toBeGreaterThan(initial)
   })
+
+  it('plots the first data immediately without waiting for the debounce', async () => {
+    const store = useInvestmentStore()
+    store.$reset()
+
+    const wrapper = await mountSuspended(InvestmentChart)
+    await flushPromises()
+    expect(wrapper.find('[data-testid="chart-loading"]').exists()).toBe(true)
+
+    store.initializeStore()
+    await flushPromises()
+    expect(wrapper.findComponent({ name: 'Line' }).exists()).toBe(true)
+  })
 })
