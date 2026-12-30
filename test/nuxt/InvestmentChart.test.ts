@@ -12,7 +12,7 @@ vi.mock('vue-chartjs', async () => {
       name: 'Line',
       props: ['data', 'options'],
       render() {
-        return h('div', { 'data-testid': 'chart-line' })
+        return h('div')
       },
     }),
   }

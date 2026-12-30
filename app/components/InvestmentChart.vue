@@ -77,8 +77,8 @@ onMounted(() => {
   canRenderChart.value = document.createElement('canvas').getContext('2d') !== null
 })
 
-// Redrawing the canvas on every keystroke is the slowest part of typing; wait
-// for the input to settle so the cards stay instant but the chart doesn't lag.
+// Redrawing the canvas on every keystroke is the slowest part of typing; cards
+// update immediately, the chart waits for the input to settle.
 const chartPoints = shallowRef<SimulationDay[]>(progression.value)
 let updateTimer: ReturnType<typeof setTimeout> | undefined
 watch(progression, (points) => {
