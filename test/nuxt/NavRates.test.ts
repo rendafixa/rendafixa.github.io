@@ -17,9 +17,9 @@ describe('NavRates', () => {
   it('shows the three latest indicators and the update time', () => {
     const text = wrapper.text().replace(/\s+/g, ' ')
     expect(text).toMatch(/Hoje/)
-    expect(text).toMatch(/SELIC \d+,\d{2}/)
-    expect(text).toMatch(/CDI \d+,\d{2}/)
-    expect(text).toMatch(/Poupança \d+,\d{2}/)
+    expect(text).toMatch(/SELIC \d+,\d{2}% a\.a\./)
+    expect(text).toMatch(/CDI \d+,\d{2}% a\.a\./)
+    expect(text).toMatch(/Poupança \d+,\d{2}% a\.m\./)
     expect(text).toMatch(/· \d{2}:\d{2}h/)
   })
 

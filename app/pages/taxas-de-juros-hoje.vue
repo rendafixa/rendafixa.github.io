@@ -40,7 +40,7 @@
           class="mt-4 text-xs text-slate-500 dark:text-slate-400 underline hover:text-emerald-700 dark:hover:text-emerald-400"
         >Fonte: {{ entry.sourceLabel }}</a>
         <p
-          v-if="entry.updatedAt !== latestUpdatedAt"
+          v-if="entry.updatedAt !== latestUpdate"
           class="mt-1 text-xs text-slate-500 dark:text-slate-400"
         >
           Atualizado em {{ formatUpdatedAt(entry.updatedAt) }}

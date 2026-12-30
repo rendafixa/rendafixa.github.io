@@ -10,7 +10,7 @@ export function formatRate(value: number) {
   return value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 }
 
-export function latestUpdatedAt(items: { updatedAt: string }[]) {
+export function latestUpdatedAt(items: readonly { updatedAt: string }[]) {
   return items.map(item => item.updatedAt).sort().at(-1) ?? ''
 }
 

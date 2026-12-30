@@ -22,6 +22,7 @@
       <span>
         {{ entry.title }}
         <strong class="font-semibold tabular-nums text-slate-900 dark:text-slate-50 group-hover:text-emerald-700 dark:group-hover:text-emerald-400">{{ formatRate(entry.value) }}</strong>
+        <span class="hidden xl:inline ml-1 text-[10px] text-slate-500 dark:text-slate-400">{{ entry.unitDisplay }}</span>
       </span>
     </template>
     <span class="text-slate-400 dark:text-slate-500">· {{ updatedTime }}h</span>
