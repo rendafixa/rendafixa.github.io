@@ -154,6 +154,8 @@ export async function updateIndicadores(targetPath) {
     throw new Error('All API calls failed. No values updated.')
   }
 
+  indicadores.updatedAt = new Date().toISOString()
+
   fs.writeFileSync(targetPath, `${JSON.stringify(indicadores, null, 2)}\n`)
   console.log(`indicadores.json updated successfully (${updated}/3 values).`)
 }

@@ -16,5 +16,6 @@
     "description": "Taxa de juros - CDI anualizada base 252",
     "unitDisplay": "% a.a.",
     "value": 13.65
-  }
+  },
+  "updatedAt": "2026-12-29T18:25:38Z"
 }

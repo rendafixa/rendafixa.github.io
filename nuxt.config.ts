@@ -119,6 +119,15 @@ export default defineNuxtConfig({
         },
       },
     },
+    '/taxas': {
+      ogImage: {
+        component: 'Main',
+        props: {
+          title: 'Taxas e Índices Hoje',
+          description: 'Selic, CDI e Poupança: valores mais recentes com as fontes oficiais do Banco Central.',
+        },
+      },
+    },
     '/sobre': {
       ogImage: {
         component: 'Main',

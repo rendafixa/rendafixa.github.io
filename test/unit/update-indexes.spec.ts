@@ -19,6 +19,7 @@ beforeEach(() => {
 })
 
 afterEach(() => {
+  vi.useRealTimers()
   vi.restoreAllMocks()
 })
 
@@ -206,6 +207,28 @@ describe('updateIndicadores', () => {
     expect(result.poupanca.value).toBe(0.6737)
     expect(result.selic.value).toBe(14.5)
     expect(result.cdi.value).toBe(14.4)
+  })
+
+  it('records updatedAt timestamp when values are updated', async () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date('2026-05-15T12:00:00.000Z'))
+    vi.spyOn(apiClient, 'get').mockImplementation((url: string) => {
+      if (url === URLS.poupanca) {
+        return Promise.resolve({ data: [{ valor: '0.6737' }] })
+      }
+      if (url === URLS.selic) {
+        return Promise.resolve({ data: { conteudo: [{ MetaSelic: 14.5 }] } })
+      }
+      if (url === URLS.cdi) {
+        return Promise.resolve({ data: [{ valor: '14.40' }] })
+      }
+      return Promise.reject(new Error(`Unexpected URL: ${url}`))
+    })
+
+    await updateIndicadores(tmpFile)
+
+    const result = JSON.parse(fs.readFileSync(tmpFile, 'utf-8'))
+    expect(result.updatedAt).toBe('2026-05-15T12:00:00.000Z')
   })
 
   it('updates partial values when some APIs fail', async () => {
