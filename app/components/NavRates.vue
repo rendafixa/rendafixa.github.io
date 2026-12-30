@@ -21,7 +21,7 @@
       >|</span>
       <span>
         {{ entry.title }}
-        <strong class="font-semibold tabular-nums text-slate-900 dark:text-slate-50 group-hover:text-emerald-700 dark:group-hover:text-emerald-400">{{ formatValue(entry.value) }}</strong>
+        <strong class="font-semibold tabular-nums text-slate-900 dark:text-slate-50 group-hover:text-emerald-700 dark:group-hover:text-emerald-400">{{ formatRate(entry.value) }}</strong>
       </span>
     </template>
     <span class="text-slate-400 dark:text-slate-500">· {{ updatedTime }}h</span>
@@ -29,24 +29,8 @@
 </template>
 
 <script setup lang="ts">
-import indicadores from '~/assets/indicadores.json'
+import { formatRate, formatUpdatedTime, indicators, latestUpdatedAt } from '~/src/indicators'
 
-const entries = [
-  { key: 'poupanca', ...indicadores.poupanca },
-  { key: 'selic', ...indicadores.selic },
-  { key: 'cdi', ...indicadores.cdi },
-]
-
-const updatedTime = computed(() => {
-  const latest = entries.map(entry => entry.updatedAt).sort().at(-1) ?? ''
-  return new Date(latest).toLocaleTimeString('pt-BR', {
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZone: 'America/Sao_Paulo',
-  })
-})
-
-function formatValue(value: number) {
-  return value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-}
+const entries = indicators
+const updatedTime = formatUpdatedTime(latestUpdatedAt(entries))
 </script>
