@@ -124,6 +124,7 @@ export async function updateIndicadores(targetPath) {
     fetchDi(),
   ])
 
+  const now = new Date().toISOString()
   let updated = 0
 
   if (poupancaValue == null) {
@@ -131,6 +132,7 @@ export async function updateIndicadores(targetPath) {
   }
   else {
     indicadores.poupanca.value = poupancaValue
+    indicadores.poupanca.updatedAt = now
     updated++
   }
 
@@ -139,6 +141,7 @@ export async function updateIndicadores(targetPath) {
   }
   else {
     indicadores.selic.value = selicValue
+    indicadores.selic.updatedAt = now
     updated++
   }
 
@@ -147,14 +150,13 @@ export async function updateIndicadores(targetPath) {
   }
   else {
     indicadores.cdi.value = cdiValue
+    indicadores.cdi.updatedAt = now
     updated++
   }
 
   if (updated === 0) {
     throw new Error('All API calls failed. No values updated.')
   }
-
-  indicadores.updatedAt = new Date().toISOString()
 
   fs.writeFileSync(targetPath, `${JSON.stringify(indicadores, null, 2)}\n`)
   console.log(`indicadores.json updated successfully (${updated}/3 values).`)

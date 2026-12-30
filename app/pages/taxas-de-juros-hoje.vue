@@ -7,7 +7,7 @@
         Taxas de juros hoje
       </h1>
       <p class="text-sm text-slate-500 dark:text-slate-400">
-        Atualizado em {{ updatedAtLabel }} · Fonte:
+        {{ isPartialUpdate ? 'Atualização parcial' : 'Atualizado' }} em {{ latestUpdatedAtLabel }} · Fonte:
         <a
           href="https://www.bcb.gov.br/"
           target="_blank"
@@ -39,6 +39,12 @@
           rel="noopener noreferrer"
           class="mt-4 text-xs text-slate-500 dark:text-slate-400 underline hover:text-emerald-700 dark:hover:text-emerald-400"
         >Fonte: {{ entry.sourceLabel }}</a>
+        <p
+          v-if="entry.updatedAt !== latestUpdatedAt"
+          class="mt-1 text-xs text-slate-500 dark:text-slate-400"
+        >
+          Atualizado em {{ formatUpdatedAt(entry.updatedAt) }}
+        </p>
       </article>
     </div>
 
@@ -78,11 +84,18 @@ const entries = [
   },
 ]
 
-const updatedAtLabel = new Date(indicadores.updatedAt).toLocaleString('pt-BR', {
-  dateStyle: 'short',
-  timeStyle: 'short',
-  timeZone: 'America/Sao_Paulo',
-})
+const updatedDates = entries.map(entry => entry.updatedAt).sort()
+const latestUpdatedAt = updatedDates.at(-1) ?? ''
+const isPartialUpdate = updatedDates.some(date => date !== latestUpdatedAt)
+const latestUpdatedAtLabel = formatUpdatedAt(latestUpdatedAt)
+
+function formatUpdatedAt(isoDate: string) {
+  return new Date(isoDate).toLocaleString('pt-BR', {
+    dateStyle: 'short',
+    timeStyle: 'short',
+    timeZone: 'America/Sao_Paulo',
+  })
+}
 
 function formatValue(value: number) {
   return value.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
