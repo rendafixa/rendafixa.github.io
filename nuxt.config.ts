@@ -157,8 +157,11 @@ export default defineNuxtConfig({
     config: {
       stylistic: true, // can be an object or true for default stylistic rules
     },
-    // Optionally enable integration with the dev server checker
-    checker: true,
+    // Lint in dev. ESLint 10 dropped eslint/use-at-your-own-risk, which
+    // @nuxt/eslint resolves by default for flat configs.
+    checker: {
+      eslintPath: 'eslint',
+    },
   },
 
   // Fully static deploy (GitHub Pages): every og:image is prerendered at
