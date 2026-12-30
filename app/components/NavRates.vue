@@ -11,7 +11,7 @@
       Hoje
     </span>
     <template
-      v-for="(entry, index) in entries"
+      v-for="(entry, index) in indicators"
       :key="entry.key"
     >
       <span
@@ -31,6 +31,5 @@
 <script setup lang="ts">
 import { formatRate, formatUpdatedTime, indicators, latestUpdatedAt } from '~/src/indicators'
 
-const entries = indicators
-const updatedTime = formatUpdatedTime(latestUpdatedAt(entries))
+const updatedTime = formatUpdatedTime(latestUpdatedAt(indicators))
 </script>
