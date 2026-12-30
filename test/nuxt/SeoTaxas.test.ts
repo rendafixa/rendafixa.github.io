@@ -1,27 +1,30 @@
 import { mountPageAndSettleHead } from './seo-head'
-import { describe, it, expect } from 'vitest'
+import type { VueWrapper } from '@vue/test-utils'
+import { describe, it, expect, beforeEach } from 'vitest'
 import TaxasPage from '~/pages/taxas.vue'
 
-describe('SEO head — taxas', () => {
-  it('describes the latest indexes and their source', async () => {
-    await mountPageAndSettleHead(TaxasPage)
+describe('Taxas page', () => {
+  let wrapper: VueWrapper
 
+  beforeEach(async () => {
+    wrapper = await mountPageAndSettleHead(TaxasPage)
+  })
+
+  // NOTE: full title composition is verified by `pnpm verify:seo`. See
+  // SeoHome.test.ts for why document.title is unreliable in the vitest
+  // nuxt environment (ssr: false harness).
+
+  it('describes the latest indexes and their source', () => {
     const description = document.head.querySelector('meta[name="description"]')
     expect(description?.getAttribute('content')).toContain('Banco Central')
   })
 
-  it('shares an open graph title with a property attribute', async () => {
-    await mountPageAndSettleHead(TaxasPage)
-
+  it('shares an open graph title with a property attribute', () => {
     const ogTitle = document.head.querySelector('meta[property="og:title"]')
     expect(ogTitle?.getAttribute('content')).toContain('Taxas e Índices Hoje')
   })
-})
 
-describe('Taxas page', () => {
-  it('shows one card per indicator with its Banco Central source link', async () => {
-    const wrapper = await mountPageAndSettleHead(TaxasPage)
-
+  it('shows one card per indicator with its Banco Central source link', () => {
     expect(wrapper.find('h1').text()).toBe('Taxas e índices hoje')
 
     const text = wrapper.text()
@@ -35,9 +38,7 @@ describe('Taxas page', () => {
     expect(hrefs).toContain('https://www.bcb.gov.br/estatisticas/txjuros')
   })
 
-  it('shows when the indexes were last updated', async () => {
-    const wrapper = await mountPageAndSettleHead(TaxasPage)
-
+  it('shows when the indexes were last updated', () => {
     expect(wrapper.text()).toMatch(/Atualizado em \d{2}\/\d{2}\/\d{4}/)
   })
 })

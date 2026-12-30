@@ -187,8 +187,8 @@ describe('updateIndicadores', () => {
     fs.rmSync(tmpDir, { recursive: true, force: true })
   })
 
-  it('updates all values when all APIs succeed', async () => {
-    vi.spyOn(apiClient, 'get').mockImplementation((url: string) => {
+  function mockSuccessfulApis() {
+    return vi.spyOn(apiClient, 'get').mockImplementation((url: string) => {
       if (url === URLS.poupanca) {
         return Promise.resolve({ data: [{ valor: '0.6737' }] })
       }
@@ -200,6 +200,10 @@ describe('updateIndicadores', () => {
       }
       return Promise.reject(new Error(`Unexpected URL: ${url}`))
     })
+  }
+
+  it('updates all values when all APIs succeed', async () => {
+    mockSuccessfulApis()
 
     await updateIndicadores(tmpFile)
 
@@ -212,18 +216,7 @@ describe('updateIndicadores', () => {
   it('records updatedAt timestamp when values are updated', async () => {
     vi.useFakeTimers()
     vi.setSystemTime(new Date('2026-05-15T12:00:00.000Z'))
-    vi.spyOn(apiClient, 'get').mockImplementation((url: string) => {
-      if (url === URLS.poupanca) {
-        return Promise.resolve({ data: [{ valor: '0.6737' }] })
-      }
-      if (url === URLS.selic) {
-        return Promise.resolve({ data: { conteudo: [{ MetaSelic: 14.5 }] } })
-      }
-      if (url === URLS.cdi) {
-        return Promise.resolve({ data: [{ valor: '14.40' }] })
-      }
-      return Promise.reject(new Error(`Unexpected URL: ${url}`))
-    })
+    mockSuccessfulApis()
 
     await updateIndicadores(tmpFile)
 

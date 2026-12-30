@@ -157,8 +157,8 @@ export default defineNuxtConfig({
     config: {
       stylistic: true, // can be an object or true for default stylistic rules
     },
-    // Lint in dev. ESLint 10 dropped eslint/use-at-your-own-risk, which
-    // @nuxt/eslint resolves by default for flat configs.
+    // Lint in dev. ESLint 10's eslint/use-at-your-own-risk no longer exports
+    // loadESLint/ESLint, which @nuxt/eslint's default eslintPath relies on.
     checker: {
       eslintPath: 'eslint',
     },
