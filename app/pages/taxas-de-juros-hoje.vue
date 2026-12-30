@@ -1,10 +1,10 @@
 <template>
   <section class="max-w-5xl mx-auto my-8 px-4 sm:px-8">
-    <BreadcrumbNav current="Taxas e Índices" />
+    <BreadcrumbNav current="Taxas de Juros" />
 
     <div class="flex flex-wrap items-end justify-between gap-3 mb-6">
       <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-50">
-        Taxas e índices hoje
+        Taxas de juros hoje
       </h1>
       <p class="text-sm text-slate-500 dark:text-slate-400">
         Atualizado em {{ updatedAtLabel }} · Fonte:
@@ -89,17 +89,17 @@ function formatValue(value: number) {
 }
 
 useSeoMeta({
-  title: 'Taxas e Índices Hoje',
-  description: 'Veja as taxas mais recentes de Selic, CDI e Poupança, obtidas do Banco Central do Brasil, com a fonte oficial de cada índice',
+  title: 'Taxas de Juros Hoje: Selic, CDI e Poupança',
+  description: 'Veja as taxas de juros de hoje: Selic, CDI e Poupança com os valores mais recentes do Banco Central do Brasil e a fonte oficial de cada índice',
   twitterCard: 'summary_large_image',
-  ogImageAlt: 'Cartão de compartilhamento da página Taxas e Índices Hoje com Selic, CDI e Poupança.',
+  ogImageAlt: 'Cartão de compartilhamento da página Taxas de Juros Hoje com Selic, CDI e Poupança.',
 })
 
 useSchemaOrg([
   defineBreadcrumb({
     itemListElement: [
       { name: 'Início', item: '/' },
-      { name: 'Taxas e Índices', item: '/taxas/' },
+      { name: 'Taxas de Juros', item: '/taxas-de-juros-hoje/' },
     ],
   }),
 ])

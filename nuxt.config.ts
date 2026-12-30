@@ -119,11 +119,11 @@ export default defineNuxtConfig({
         },
       },
     },
-    '/taxas': {
+    '/taxas-de-juros-hoje': {
       ogImage: {
         component: 'Main',
         props: {
-          title: 'Taxas e Índices Hoje',
+          title: 'Taxas de Juros Hoje: Selic, CDI e Poupança',
           description: 'Selic, CDI e Poupança: valores mais recentes com as fontes oficiais do Banco Central.',
         },
       },

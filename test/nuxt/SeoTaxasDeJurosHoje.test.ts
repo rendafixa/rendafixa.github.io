@@ -1,13 +1,13 @@
 import { mountPageAndSettleHead } from './seo-head'
 import type { VueWrapper } from '@vue/test-utils'
 import { describe, it, expect, beforeEach } from 'vitest'
-import TaxasPage from '~/pages/taxas.vue'
+import TaxasDeJurosHojePage from '~/pages/taxas-de-juros-hoje.vue'
 
-describe('Taxas page', () => {
+describe('Taxas de Juros Hoje page', () => {
   let wrapper: VueWrapper
 
   beforeEach(async () => {
-    wrapper = await mountPageAndSettleHead(TaxasPage)
+    wrapper = await mountPageAndSettleHead(TaxasDeJurosHojePage)
   })
 
   // NOTE: full title composition is verified by `pnpm verify:seo`. See
@@ -21,11 +21,11 @@ describe('Taxas page', () => {
 
   it('shares an open graph title with a property attribute', () => {
     const ogTitle = document.head.querySelector('meta[property="og:title"]')
-    expect(ogTitle?.getAttribute('content')).toContain('Taxas e Índices Hoje')
+    expect(ogTitle?.getAttribute('content')).toContain('Taxas de Juros Hoje')
   })
 
   it('shows one card per indicator with its Banco Central source link', () => {
-    expect(wrapper.find('h1').text()).toBe('Taxas e índices hoje')
+    expect(wrapper.find('h1').text()).toBe('Taxas de juros hoje')
 
     const text = wrapper.text()
     expect(text).toContain('Poupança')
