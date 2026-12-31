@@ -19,10 +19,17 @@
       Corrija os campos destacados para atualizar a simulação.
     </p>
     <template v-else>
-      <InvestmentChart
-        :points="progression"
-        class="mb-4"
-      />
+      <NuxtErrorBoundary>
+        <LazyInvestmentChart
+          :hydrate-on-visible="{ rootMargin: '200px' }"
+          class="mb-4"
+        />
+        <template #error>
+          <p class="mb-4 rounded-xl border border-slate-200/80 bg-white p-6 text-sm text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300">
+            Não foi possível carregar o gráfico.
+          </p>
+        </template>
+      </NuxtErrorBoundary>
       <div
         v-if="products.length"
         class="mb-4 space-y-2"
@@ -77,42 +84,6 @@
 
 <script setup lang='ts'>
 import InvestmentResult from '~/components/InvestmentResult.vue'
-import InvestmentChart from '~/components/InvestmentChart.vue'
-import { computed } from 'vue'
-import { getSimulation } from '~/src/simulation'
-import { barScaleMax, isPositiveNumber } from '~/src/number'
-import { useInvestmentStore } from '~/stores/investment'
 
-const investment = useInvestmentStore()
-
-const hasIncompleteInput = computed(() => investment.incompleteFields.length > 0)
-
-const ready = computed(() => isPositiveNumber(investment.poupanca) && isPositiveNumber(investment.di))
-
-const simulation = computed(() => {
-  if (hasIncompleteInput.value) {
-    return null
-  }
-
-  return getSimulation({
-    amount: investment.amount,
-    di: investment.di ?? 0,
-    period: investment.period,
-    periodType: investment.periodType,
-    cdbIndex: investment.cdb,
-    lcxIndex: investment.lcx,
-    poupancaIndex: investment.poupanca ?? 0,
-    cdbPreIndex: investment.cdbPre,
-    lcxPreIndex: investment.lcxPre,
-    lcxTaxExempt: investment.lcxTaxExempt,
-    lcxIsLca: investment.lcxIsLca,
-  })
-})
-
-const progression = computed(() => ready.value ? simulation.value?.progression ?? [] : [])
-// cards read best-first; the chart keeps the fixed series order from the progression
-const products = computed(() =>
-  [...simulation.value?.progression.at(-1)?.products ?? []].sort((a, b) => b.netProfit - a.netProfit))
-// 1% headroom so the best product doesn't hit full width
-const maxReturnPercentage = computed(() => barScaleMax(products.value.map(product => product.netProfitPercentage)))
+const { hasIncompleteInput, products, maxReturnPercentage } = useSimulation()
 </script>

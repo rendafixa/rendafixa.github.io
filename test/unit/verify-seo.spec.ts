@@ -87,3 +87,37 @@ describe('runChecks visibility assertions', () => {
     expect(failures).not.toContain(`${FAQ_PAGE}: FAQ question visible on page`)
   })
 })
+
+describe('runChecks chart preload guard', () => {
+  let tmpDir: string
+
+  beforeEach(() => {
+    tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'verify-seo-test-'))
+  })
+
+  afterEach(() => {
+    fs.rmSync(tmpDir, { recursive: true, force: true })
+  })
+
+  function writeHome(linkRel: string) {
+    fs.mkdirSync(path.join(tmpDir, '_nuxt'), { recursive: true })
+    fs.writeFileSync(path.join(tmpDir, '_nuxt', 'chart.js'), 'const label = \'Evolução do investimento\'')
+    fs.writeFileSync(path.join(tmpDir, 'index.html'), `<html><head><link rel="${linkRel}" as="script" href="/_nuxt/chart.js"></head></html>`)
+  }
+
+  it('fails when the chart chunk is modulepreloaded on the home page', () => {
+    writeHome('modulepreload')
+
+    const { failures } = runChecks(tmpDir)
+
+    expect(failures).toContain('index.html: chart chunk is not modulepreloaded')
+  })
+
+  it('passes when the chart chunk is only prefetched', () => {
+    writeHome('prefetch')
+
+    const { failures } = runChecks(tmpDir)
+
+    expect(failures).not.toContain('index.html: chart chunk is not modulepreloaded')
+  })
+})

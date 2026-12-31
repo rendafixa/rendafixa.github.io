@@ -6,7 +6,7 @@
 /* Custom animations and transitions */
 .page-enter-active,
 .page-leave-active {
-  transition: all 0.2s;
+  transition: opacity 0.2s, transform 0.2s;
 }
 
 .page-enter-from,

@@ -152,6 +152,18 @@ export default defineNuxtConfig({
     plugins: [tailwindcss()],
   },
 
+  hooks: {
+    // The chart is lazily loaded on visibility; prefetching its chunk right
+    // after load would still spend mobile data on visitors who never scroll.
+    'build:manifest': (manifest) => {
+      for (const chunk of Object.values(manifest)) {
+        if (chunk.src?.includes('InvestmentChart')) {
+          chunk.prefetch = false
+        }
+      }
+    },
+  },
+
   eslint: {
     // Enable stylistic rules for formatting
     config: {
