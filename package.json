@@ -30,7 +30,7 @@
     "happy-dom": "^21.0.4",
     "jsdom": "^31.3.0",
     "nuxt": "^4.7.1",
-    "satori": "^0.67.1",
+    "satori": "^0.67.2",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "unifont": "^1.1.0",
     "vite-plugin-eslint2": "^6.0.1",
