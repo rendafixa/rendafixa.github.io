@@ -4,20 +4,20 @@
     "description": "Depósitos de poupança a partir de 04.05.2012 - Rentabilidade no período",
     "unitDisplay": "% a.m.",
     "value": 0.6714,
-    "updatedAt": "2026-12-31T18:19:31.641Z"
+    "updatedAt": "2027-01-01T01:44:43.870Z"
   },
   "selic": {
     "title": "SELIC",
     "description": "Taxa de juros - Selic anualizada base 252",
     "unitDisplay": "% a.a.",
     "value": 13.75,
-    "updatedAt": "2026-12-31T18:19:31.641Z"
+    "updatedAt": "2027-01-01T01:44:43.870Z"
   },
   "cdi": {
     "title": "CDI",
     "description": "Taxa de juros - CDI anualizada base 252",
     "unitDisplay": "% a.a.",
     "value": 13.65,
-    "updatedAt": "2026-12-31T18:19:31.641Z"
+    "updatedAt": "2027-01-01T01:44:43.870Z"
   }
 }
